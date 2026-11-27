@@ -15,6 +15,7 @@ import { events, gallery, members, news, voices } from "../data";
 const values = [
   ["♫", "Passion", "La musique nous rassemble et nous met en mouvement."],
   ["✦", "Fraternité", "Une communauté fondée sur le partage et l'écoute."],
+  ["◆", "Intégrité", "Agir avec honnêteté, transparence et respect de la parole donnée."],
   ["↗", "Engagement", "Grandir ensemble et contribuer à notre quartier."],
   ["◎", "Excellence", "Chercher à progresser, sans jamais perdre la joie."],
 ];
@@ -281,7 +282,7 @@ export default function Home() {
         </section>
 
         <section className="relative overflow-hidden py-[78px] md:py-[116px] text-white bg-ink before:content-[''] before:absolute before:right-[-10%] before:top-[-35%] before:w-[55%] before:h-[120%] before:border before:border-white/10 before:rounded-full before:-rotate-[20deg]">
-          <div className="relative w-[min(1180px,calc(100%-48px))] mx-auto grid lg:grid-cols-[1.1fr_repeat(4,1fr)] gap-4">
+          <div className="relative w-[min(1180px,calc(100%-48px))] mx-auto grid lg:grid-cols-[1.1fr_repeat(5,1fr)] gap-4">
             <div className="col-span-2 lg:col-span-1 mb-2">
               <div className="eyebrow">Ce qui nous rassemble</div>
               <h2 className="max-w-[300px] mt-[18px] font-serif text-[clamp(2.6rem,5vw,5rem)] leading-[0.85] tracking-[-0.04em] font-semibold">
