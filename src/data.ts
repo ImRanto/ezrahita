@@ -94,7 +94,7 @@ export const events = [
 
 export const news = [
   { id: "1", category: "Annonces", date: "3 septembre 2026", title: "Ezrahita ouvre ses portes pour la nouvelle saison", excerpt: "Les auditions pour rejoindre le chœur reprennent dès le mois d'octobre, toutes voix confondues.", image: scene("scene-104", 1200, 900) },
-  { id: "2", category: "Répertoire", date: "23 Mai 2026", title: "un tournoi de foot inter-groupe", excerpt: "Le chœur se lance dans l'oraganisation d'un tournoi de foot inter-groupe a fin d'agrandir sa communauté.", image: scene("scene-37", 900, 700) },
+  { id: "2", category: "Communauté", date: "23 Mai 2026", title: "un tournoi de foot inter-groupe", excerpt: "Le chœur se lance dans l'oraganisation d'un tournoi de foot inter-groupe a fin d'agrandir sa communauté.", image: scene("scene-37", 900, 700) },
   { id: "3", category: "Portraits", date: "10 août 2026", title: "Retrouvaille avec les Maintimolaly du groupe", excerpt: "Retrouvaille , fou rire et reprise des répétitions pour les anciens du groupe", image: repetition("repetition-4", 900, 700) },
   { id: "4", category: "Coulisses", date: "28 juillet 2026", title: "Dans les coulisses de la dernière répétition", excerpt: "Un après-midi ordinaire, entre gammes, fous rires et mise au point des nuances.", image: repetition("repetition-13", 900, 700) },
   { id: "5", category: "Concerts", date: "15 juillet 2026", title: "Retour sur le concert d'été", excerpt: "Salle comble pour notre concert annuel : merci à toutes celles et ceux qui étaient présents.", image: concert("concert-38", 900, 700) },
