@@ -5,7 +5,7 @@ import FilterPills from "../components/FilterPills";
 import EventCard from "../components/EventCard";
 import { events } from "../data";
 
-const options = ["Tous", "Concert", "Atelier", "Célébration", "Festival", "Communauté", "Rencontre"];
+const options = ["Tous", "Concert", "Atelier", "Célébration", "Sortie"];
 
 export default function Events() {
   const [filter, setFilter] = useState("Tous");
@@ -23,7 +23,7 @@ export default function Events() {
               <span className="text-[#ffb5b1]">à vivre ensemble.</span>
             </>
           }
-          text="Concerts, ateliers, rencontres : retrouvez tous les rendez-vous d'Ezrahita."
+          text="Concerts, ateliers, sorties : retrouvez tous les rendez-vous d'Ezrahita."
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto">
