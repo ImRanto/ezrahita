@@ -10,7 +10,6 @@ const categories = [
   "Toutes",
   "Activités",
   "Annonces",
-  "Répertoire",
   "Coulisses",
   "Concerts",
   "Portraits",
