@@ -22,7 +22,6 @@ export const stats = [
   { label: "Choristes actifs", value: 48, suffix: "" },
   { label: "Concerts par an", value: 1, suffix: "+" },
   { label: "Années d'existence", value: 65, suffix: "" },
-  { label: "Répétitions", value: 98, suffix: "%" },
 ];
 
 export const voices = [
@@ -63,8 +62,8 @@ export const members = [
   { id: "4", category: "Choriste", firstName: "Rinoh", name: "Rinoh", role: "Tenor", joined: "2010", voice: "Basse", image: portrait("Rinoh"), bio: "Rinoh fait partie du groupe depuis plusieurs années et apporte sa touche personnelle au répertoire." },
   { id: "5", category: "Choriste", firstName: "Rinah", name: "Rinah", role: "Choeur du premiere voix", joined: "2010", voice: "1er", image: portrait("Rinah"), bio: "Rinah est une des membres actives du chœur , jonglant entre Responsable des chants, 1er voix, chef de Choeur et  Soliste du groupe." },
   { id: "6", category: "Choriste", firstName: "Natacha", name: "Natacha", role: "Choriste, 1ère voix", joined: "2007", voice: "1er", image: portrait("Natacha"), bio: "Une des responsables du chant et chef de Choeur TAME." },
-  { id: "7", category: "Choriste", firstName: "Jacky", name: "Jacky", role: "Basse", joined: "2000", voice: "Basse", image: portrait("Jacky"), bio: "un des plus anciens membres du groupe integrant encore le groupe et occupe la position de basse." },
-  { id: "8", category: "Choriste", firstName: "Benet", name: "Benet", role: "Tenor", joined: "2000", voice: "3e", image: portrait("Benet"), bio: "Un père pour les jeunes integrant la position Tenor, un des anciens." },
+  { id: "7", category: "Choriste", firstName: "Jacky", name: "Jacky", role: "Basse", joined: "1985", voice: "Basse", image: portrait("Jacky"), bio: "un des plus anciens membres du groupe integrant encore le groupe et occupe la position de basse." },
+  { id: "8", category: "Choriste", firstName: "Benet", name: "Benet", role: "Tenor", joined: "1996", voice: "3e", image: portrait("Benet"), bio: "Un père pour les jeunes integrant la position Tenor, un des anciens." },
   { id: "9", category: "Choriste", firstName: "Tsiky", name: "Tsiky", role: "Tenor , soliste du groupe", joined: "2012", voice: "3e", image: portrait("Tsiky"), bio: "Tsiky , comme dis son prenom est un des comédient du groupe , mais aussi un element clé du Tenor occupant une place parmis les solistes." },
   { id: "10", category: "Choriste", firstName: "Prisca", name: "Prisca", role: "Pupitre 1er voix", joined: "2017", voice: "1er", image: portrait("Prisca"), bio: "Premier voix ayant beaucoup d'energie ,toujour prete pour aider et faisant partie des solistes." },
   { id: "11", category: "Choriste", firstName: "Ranto", name: "Ranto", role: "Tenor", joined: "2020",voice: "3e", image: portrait("ranto"), bio: "Jeunes tenors actifs" },
