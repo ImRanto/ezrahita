@@ -1,29 +1,63 @@
+import { useState } from "react";
 import { stats } from "../data";
 
-// Per-item border classes that reproduce the desktop 4-col / mobile 2-col
-// grid divider lines (right border between columns, bottom border between
-// mobile rows, no trailing border on the last column of each row).
 const BORDER_CLASSES = [
-  "border-r border-b md:border-b-0 border-line",
-  "border-b md:border-r md:border-b-0 border-line",
   "border-r border-line",
-  "border-line",
+  "border-r border-line",
+  "",
 ];
 
+const GROUPS = ["Sokajy 1", "Sokajy 2", "Sokajy 3"];
+
+function createRandomCounts() {
+  const first = 1 + Math.floor(Math.random() * 46);
+  const second = 1 + Math.floor(Math.random() * (47 - first));
+  return [first, second, 48 - first - second];
+}
+
 export default function StatStrip() {
+  const [selectedGroup, setSelectedGroup] = useState<number | null>(null);
+  const [memberCounts] = useState(createRandomCounts);
+
   return (
-    <div className="relative z-[2] w-[min(1180px,calc(100%-48px))] mx-auto -mt-[25px] md:-mt-[42px]">
-      <div className="grid grid-cols-2 md:grid-cols-4 rounded-[20px] overflow-hidden bg-white shadow-[0_16px_50px_rgba(11,31,58,0.12)]">
+    <div className="relative z-[2] w-[min(1180px,calc(100%-48px))] mx-auto -mt-[25px] md:-mt-[62px]">
+      <div className="grid grid-cols-3 rounded-[20px] overflow-hidden bg-white shadow-[0_16px_50px_rgba(11,31,58,0.12)]">
         {stats.map((stat, index) => (
-          <div key={stat.label} className={`py-[22px] px-5 md:py-[27px] md:px-8 ${BORDER_CLASSES[index]}`}>
-            <div className="text-cobalt font-serif text-[38px] md:text-[45px] leading-[0.9] tracking-[-0.04em]">
-              {stat.value}
+          <div key={stat.label} className={`py-[22px] px-3 sm:px-5 md:py-[27px] md:px-8 text-center md:text-left ${BORDER_CLASSES[index]}`}>
+            <div
+              aria-live={index === 0 ? "polite" : undefined}
+              className="text-cobalt font-serif text-[32px] sm:text-[38px] md:text-[45px] leading-[0.9] tracking-[-0.04em]"
+            >
+              {index === 0 && selectedGroup !== null ? memberCounts[selectedGroup] : stat.value}
               {stat.suffix}
             </div>
-            <div className="mt-[7px] text-muted text-[11px] font-bold uppercase tracking-[0.12em]">
-              {stat.label}
+            <div className="mt-[7px] text-muted text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em]">
+              {index === 0 && selectedGroup !== null
+                ? `Choristes · ${GROUPS[selectedGroup]} · provisoire`
+                : stat.label}
             </div>
           </div>
+        ))}
+      </div>
+      <div
+        role="group"
+        aria-label="Statistiques par Sokajy"
+        className="mt-3 flex justify-center gap-2 sm:gap-3"
+      >
+        {GROUPS.map((group, index) => (
+          <button
+            key={group}
+            type="button"
+            aria-pressed={selectedGroup === index}
+            onClick={() => setSelectedGroup(index)}
+            className={`min-w-0 flex-1 max-w-[190px] rounded-full border px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold transition-colors ${
+              selectedGroup === index
+                ? "border-cobalt/40 bg-[#eef3ff] text-cobalt shadow-[0_3px_10px_rgba(29,78,216,0.08)]"
+                : "border-line bg-white/90 text-muted hover:border-cobalt/30 hover:bg-white hover:text-cobalt"
+            }`}
+          >
+            {group}
+          </button>
         ))}
       </div>
     </div>

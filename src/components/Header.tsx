@@ -27,8 +27,16 @@ export default function Header() {
           : "text-white"
       }`}
     >
+      {open && (
+        <button
+          type="button"
+          aria-label="Fermer le menu"
+          onClick={() => setOpen(false)}
+          className="lg:hidden fixed inset-0 z-[1] bg-[#1d4ed8]/20 backdrop-blur-md mobile-menu-backdrop-enter"
+        />
+      )}
       <div
-        className={`w-[min(1180px,calc(100%-48px))] mx-auto flex items-center justify-between gap-[30px] transition-[min-height] duration-300 ease-out-smooth ${
+        className={`relative z-[2] w-[min(1180px,calc(100%-48px))] mx-auto flex items-center justify-between gap-[30px] transition-[min-height] duration-300 ease-out-smooth ${
           scrolled ? "min-h-[64px]" : "min-h-[78px]"
         }`}
       >
@@ -67,6 +75,8 @@ export default function Header() {
         <button
           className="lg:hidden grid w-[42px] h-[42px] place-items-center text-current bg-transparent"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
           onClick={() => setOpen(!open)}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -75,8 +85,9 @@ export default function Header() {
 
       {open && (
         <nav
+          id="mobile-navigation"
           aria-label="Navigation mobile"
-          className="lg:hidden absolute top-[78px] right-[18px] left-[18px] grid gap-1 p-3 border border-line rounded-2xl text-ink bg-white shadow-[0_20px_45px_rgba(11,31,58,0.22)] max-h-[calc(100dvh-100px)] overflow-y-auto"
+          className="lg:hidden absolute z-[2] top-[78px] right-[18px] left-[18px] grid gap-1 p-3 border border-line rounded-2xl text-ink bg-white shadow-[0_20px_45px_rgba(11,31,58,0.22)] max-h-[calc(100dvh-100px)] overflow-y-auto mobile-menu-enter"
         >
           {flatNavItems.map(([label, href]) => (
             <Link

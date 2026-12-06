@@ -24,6 +24,36 @@
   .text-link {
     @apply inline-flex items-center gap-2.5 text-cobalt text-[13px] font-bold transition-all duration-200 ease-out hover:gap-3.5 hover:text-coral;
   }
+
+  .mobile-menu-enter {
+    animation: mobile-menu-in 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .mobile-menu-backdrop-enter {
+    animation: mobile-menu-backdrop-in 320ms ease-out both;
+  }
+}
+
+@keyframes mobile-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mobile-menu-backdrop-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
