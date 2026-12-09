@@ -4,6 +4,7 @@ const portrait = (name) => `/images/members/${name}.jpg`;
 const musicianPortrait = (name) => `/images/members/Musicien/${name}-m.jpg`;
 const concert = (name, _width, _height) => `/images/Album/Concert/${name}.jpg`;
 const Atelier = (name, _width, _height) => `/images/Album/Atelier/${name}.jpg`;
+const Hero = (name, _width, _height) => `/images/${name}.jpg`;
 
 // Adresse e-mail de contact du site (affichée dans le footer et sur la page Contact).
 export const contactEmail = "ezrahita.ambohimanandray@gmail.com";
@@ -81,8 +82,8 @@ export const members = [
 ];
 
 export const events = [
-  { id: "10", day: "29", month: "Nov", date: "29 Novembre 2026", type: "Concert", title: "Grand concert annuel", location: "FJKM Ambohimanandray Filadelfia, Antananarivo", description: "On vous donne rendez-vous le 14 Novembre 2026 Comme chaque année pour célebrer notre 65ème Anniversaire, Venez nombreux !", image: concert("concert-7", 900, 600), featured: true },
-  { id: "1", day: "14", month: "Nov", date: "14 Novembre 2024", type: "Concert", title: "Concert de fin d'année", location: "FJKM Ambohimanandray Filadelfia, Antananarivo", description: "Notre grand concert annuel réunissant l'ensemble du répertoire travaillé cette année.", image: concert("concert-21", 900, 600) },
+  { id: "10", day: "29", month: "Nov", date: "29 Novembre 2026", type: "Concert", title: "Grand concert annuel", location: "FJKM Ambohimanandray Filadelfia, Antananarivo", description: "On vous donne rendez-vous le 29 Novembre 2026 Comme chaque année pour célebrer notre 65ème Anniversaire, Venez nombreux !", image: Hero("hero2", 900, 600), featured: true },
+  { id: "1", day: "29", month: "Nov", date: "29 Novembre 2024", type: "Concert", title: "Concert de fin d'année", location: "FJKM Ambohimanandray Filadelfia, Antananarivo", description: "Notre grand concert annuel réunissant l'ensemble du répertoire travaillé cette année.", image: concert("concert-21", 900, 600) },
   { id: "2", day: "01", month: "Mar", date: "1 Mars 2026", type: "Atelier", title: "Atelier de debat avec le General Désiré RAMAKAVELO", location: "FJKM Ambohimanandray Filadelfia, Antananarivo", description: "Un Apres-Midi ouvert à toutes et tous pour découvrir le secret d'une relation durable.", image: Atelier("atelier-13", 900, 600) },
   { id: "3", day: "24", month: "Déc", date: "24 Décembre 2025", type: "Célébration", title: "Veillée de Noël", location: "FJKM Ambohimanandray Filadelfia, Antananarivo", description: "Une veillée toute ensemble, accompagné d'un diner speciale", image: scene("scene-123", 900, 600) },
   { id: "4", day: "21", month: "Nov", date: "21 Novembre 2025", type: "Sortie", title: "Une sortie apres concert", location: "FJKM Ambohimanandray Filadelfia, Antananarivo", description: "Ezrahita fait une sortie de détente apres grand concert comme chaque année.", image: scene("scene-135", 900, 600) },
