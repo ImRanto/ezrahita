@@ -56,10 +56,10 @@ export const voices = [
 ];
 
 export const members = [
-  { id: "1", category: "Choriste", firstName: "Mamy", name: "President", role: "President 65ème", joined: "2024", voice: "Basse", image: portrait("Mamy"), bio: "Mamy est le président du 65ème depuis 2026, apportant sa vision et son leadership pour guider Ezrahita vers de nouveaux sommets." },
+  { id: "1", category: "Choriste", firstName: "Lanto", name: "Presidence", role: "President AME", joined: "1990", voice: "Tenor", image: portrait("Presidence"), bio: "Le President Lanto est le Pilier du chorale, celui qui nous tire vers le haut." },
   { id: "2", category: "Choriste", firstName: "Arisoa", name: "Arisoa", role: "Choeur", joined: "2025", voice: "1er", image: portrait("Arisoa"), bio: "Arisoa est une des nouvelle recrue de la 1ere voix." },
   { id: "3", category: "Choriste", firstName: "Setra", name: "Setra", role: "Choriste, pupitre basse", joined: "2010", voice: "Basse", image: portrait("Setra"), bio: "Un des element clé et musicien du groupe." },
-  { id: "4", category: "Choriste", firstName: "Rinoh", name: "Rinoh", role: "Tenor", joined: "2010", voice: "Basse", image: portrait("Rinoh"), bio: "Rinoh fait partie du groupe depuis plusieurs années et apporte sa touche personnelle au répertoire." },
+  { id: "4", category: "Choriste", firstName: "Rinoh", name: "Rinoh", role: "Basse", joined: "2010", voice: "Basse", image: portrait("Rinoh"), bio: "Rinoh fait partie du groupe depuis plusieurs années et apporte sa touche personnelle au répertoire." },
   { id: "5", category: "Choriste", firstName: "Rinah", name: "Rinah", role: "Choeur du premiere voix", joined: "2010", voice: "1er", image: portrait("Rinah"), bio: "Rinah est une des membres actives du chœur , jonglant entre Responsable des chants, 1er voix, chef de Choeur et  Soliste du groupe." },
   { id: "6", category: "Choriste", firstName: "Natacha", name: "Natacha", role: "Choriste, 1ère voix", joined: "2007", voice: "1er", image: portrait("Natacha"), bio: "Une des responsables du chant et chef de Choeur TAME." },
   { id: "7", category: "Choriste", firstName: "Jacky", name: "Jacky", role: "Basse", joined: "1985", voice: "Basse", image: portrait("Jacky"), bio: "un des plus anciens membres du groupe integrant encore le groupe et occupe la position de basse." },
@@ -68,18 +68,20 @@ export const members = [
   { id: "10", category: "Choriste", firstName: "Prisca", name: "Prisca", role: "Pupitre 1er voix", joined: "2017", voice: "1er", image: portrait("Prisca"), bio: "Premier voix ayant beaucoup d'energie ,toujour prete pour aider et faisant partie des solistes." },
   { id: "11", category: "Choriste", firstName: "Ranto", name: "Ranto", role: "Tenor", joined: "2020",voice: "3e", image: portrait("ranto"), bio: "Jeunes tenors actifs" },
   { id: "12", category: "Choriste", firstName: "Mireille", name: "Mireille", role: "2eme Voix active", joined: "2012", voice: "2e", image: portrait("Mireille"), bio: "Une des plus active parmis les 2eme voix." },
+  { id: "13", category: "Choriste", firstName: "Mamy", name: "Mamy", role: "Basse", joined: "2025", voice: "4e", image: portrait("Mamy"), bio: "Membre des voix basses" },
   // --- Musiciens (portraits dans public/images/members/Musicien/) ---
 
   // `instrument` est affiché sous la forme « Musicien · <instrument> » (voir memberRoleLabel).
-  { id: "13", category: "Musicien", firstName: "Be", name: "Be", role: "Musicien", instrument: "Percussions", voice: "", image: musicianPortrait("Be"), bio: "Be accompagne le chœur lors des grandes célébrations et veille au rythme de l'ensemble." },
+  { id: "13", category: "Musicien", firstName: "Prisca", name: "Prisca", role: "Musicien", instrument: "Violon", voice: "1er", image: musicianPortrait("Pris"), bio: "Prisca, une jeune Violoniste qui harmonise les notes avec  le son de son talent" },
   { id: "14", category: "Musicien", firstName: "Fitahiana", name: "Fitahiana", role: "Musicien", instrument: "Guitare basse et Piano", voice: "3e", image: musicianPortrait("Fitahiana"), bio: "Fitahiana met son oreille musicale au service du groupe, entre accompagnement et arrangements." },
   { id: "15", category: "Musicien", firstName: "Kiki", name: "Kiki", role: "Musicien", instrument: "Piano", voice: "3e", image: musicianPortrait("Kiki"), bio: "Kiki complète l'ensemble et veille à l'équilibre sonore pendant les concerts." },
   { id: "16", category: "Musicien", firstName: "Ranto", name: "Ranto", role: "Musicien", joined: "2024", instrument: "Guitare", voice: "3e", image: musicianPortrait("Ranto"), bio: "Ranto chante parmi les ténors et accompagne le groupe sur scène." },
   { id: "17", category: "Musicien", firstName: "Setra", name: "Setra", role: "Musicien", joined: "2010", instrument: "Trompette", voice: "Basse", image: musicianPortrait("Setra"), bio: "Setra accompagne le chœur depuis 2010 et compte parmi les musiciens historiques du groupe." },
+  { id: "18", category: "Musicien", firstName: "Rinoh", name: "Rinoh", role: "Musicien", instrument: "Batterie", voice: "Basse", image: musicianPortrait("Rinoh"), bio: "Rinoh, celui qui fait danser le public avec les rythmes" }
 ];
 
 export const events = [
-  { id: "10", day: "14", month: "Nov", date: "14 Novembre 2026", type: "Concert", title: "Grand concert annuel", location: "FJKM Ambohimanandray Filadelfia, Antananarivo", description: "On vous donne rendez-vous le 14 Novembre 2026 Comme chaque année pour célebrer notre 65ème Anniversaire, Venez nombreux !", image: concert("concert-7", 900, 600), featured: true },
+  { id: "10", day: "29", month: "Nov", date: "29 Novembre 2026", type: "Concert", title: "Grand concert annuel", location: "FJKM Ambohimanandray Filadelfia, Antananarivo", description: "On vous donne rendez-vous le 14 Novembre 2026 Comme chaque année pour célebrer notre 65ème Anniversaire, Venez nombreux !", image: concert("concert-7", 900, 600), featured: true },
   { id: "1", day: "14", month: "Nov", date: "14 Novembre 2024", type: "Concert", title: "Concert de fin d'année", location: "FJKM Ambohimanandray Filadelfia, Antananarivo", description: "Notre grand concert annuel réunissant l'ensemble du répertoire travaillé cette année.", image: concert("concert-21", 900, 600) },
   { id: "2", day: "01", month: "Mar", date: "1 Mars 2026", type: "Atelier", title: "Atelier de debat avec le General Désiré RAMAKAVELO", location: "FJKM Ambohimanandray Filadelfia, Antananarivo", description: "Un Apres-Midi ouvert à toutes et tous pour découvrir le secret d'une relation durable.", image: Atelier("atelier-13", 900, 600) },
   { id: "3", day: "24", month: "Déc", date: "24 Décembre 2025", type: "Célébration", title: "Veillée de Noël", location: "FJKM Ambohimanandray Filadelfia, Antananarivo", description: "Une veillée toute ensemble, accompagné d'un diner speciale", image: scene("scene-123", 900, 600) },
