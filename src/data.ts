@@ -73,9 +73,8 @@ export const members = [
   // --- Musiciens (portraits dans public/images/members/Musicien/) ---
 
   // `instrument` est affiché sous la forme « Musicien · <instrument> » (voir memberRoleLabel).
-  { id: "13", category: "Musicien", firstName: "Prisca", name: "Prisca", role: "Musicien", instrument: "Violon", voice: "1er", image: musicianPortrait("Pris"), bio: "Prisca, une jeune Violoniste qui harmonise les notes avec  le son de son talent" },
-  { id: "14", category: "Musicien", firstName: "Fitahiana", name: "Fitahiana", role: "Musicien", instrument: "Guitare basse et Piano", voice: "3e", image: musicianPortrait("Fitahiana"), bio: "Fitahiana met son oreille musicale au service du groupe, entre accompagnement et arrangements." },
-  { id: "15", category: "Musicien", firstName: "Kiki", name: "Kiki", role: "Musicien", instrument: "Piano", voice: "3e", image: musicianPortrait("Kiki"), bio: "Kiki complète l'ensemble et veille à l'équilibre sonore pendant les concerts." },
+  { id: "14", category: "Musicien", firstName: "Prisca", name: "Prisca", role: "Musicien", instrument: "Violon", voice: "1er", image: musicianPortrait("Pris"), bio: "Prisca, une jeune Violoniste qui harmonise les notes avec  le son de son talent" },
+  { id: "15", category: "Musicien", firstName: "Fitahiana", name: "Fitahiana", role: "Musicien", instrument: "Guitare basse et Piano", voice: "3e", image: musicianPortrait("Fitahiana"), bio: "Fitahiana met son oreille musicale au service du groupe, entre accompagnement et arrangements." },
   { id: "16", category: "Musicien", firstName: "Ranto", name: "Ranto", role: "Musicien", joined: "2024", instrument: "Guitare", voice: "3e", image: musicianPortrait("Ranto"), bio: "Ranto chante parmi les ténors et accompagne le groupe sur scène." },
   { id: "17", category: "Musicien", firstName: "Setra", name: "Setra", role: "Musicien", joined: "2010", instrument: "Trompette", voice: "Basse", image: musicianPortrait("Setra"), bio: "Setra accompagne le chœur depuis 2010 et compte parmi les musiciens historiques du groupe." },
   { id: "18", category: "Musicien", firstName: "Rinoh", name: "Rinoh", role: "Musicien", instrument: "Batterie", voice: "Basse", image: musicianPortrait("Rinoh"), bio: "Rinoh, celui qui fait danser le public avec les rythmes" }
