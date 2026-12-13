@@ -73,7 +73,7 @@ export default function Members() {
               <span className="text-[#ffb5b1]">du chœur.</span>
             </>
           }
-          text="48 personnalités, 48 manières d'écouter, d'apprendre et de faire résonner la même histoire."
+          text="120 personnalités, 120 manières d'écouter, d'apprendre et de faire résonner la même histoire."
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto">

@@ -10,9 +10,9 @@ const BORDER_CLASSES = [
 const GROUPS = ["Sokajy 1", "Sokajy 2", "Sokajy 3"];
 
 function createRandomCounts() {
-  const first = 1 + Math.floor(Math.random() * 46);
-  const second = 1 + Math.floor(Math.random() * (47 - first));
-  return [first, second, 48 - first - second];
+  const first = 1 + Math.floor(Math.random() * 119);
+  const second = 1 + Math.floor(Math.random() * (118 - first));
+  return [first, second, 120 - first - second];
 }
 
 export default function StatStrip() {
