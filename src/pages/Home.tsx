@@ -33,11 +33,11 @@ function Hero() {
             UNE VOIX · UNE COMMUNAUTÉ · UNE PASSION
           </div>
           <h1 className="font-serif text-[clamp(3.6rem,14vw,9.4rem)] font-semibold tracking-[-0.065em] leading-[0.82] md:leading-[0.79] m-0">
-            Chanter
+            Hihira
             <br />
-            <em className="not-italic text-[#ffb5b1]">ensemble,</em>
+            <em className="not-italic text-[#ffb5b1]">Hoan'i</em>
             <br />
-            aller plus loin.
+            Jehovah aho
           </h1>
           <p className="max-w-[480px] my-[30px] md:my-[34px] text-white/72 text-sm md:text-base leading-[1.7]">
             Découvrez la chorale Ezrahita, ses membres, ses activités et les moments qui font vivre
@@ -58,7 +58,7 @@ function Hero() {
             Depuis Antananarivo, nous faisons de chaque répétition un espace de rencontre.
           </p>
           <strong className="block text-white font-serif text-[30px] font-semibold leading-none">
-            48 voix
+            120 voix
           </strong>
           <small className="block mt-2 text-[#ffb5b1] text-[10px] tracking-[0.12em] uppercase">
             et une même direction
