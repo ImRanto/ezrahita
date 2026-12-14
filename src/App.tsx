@@ -13,6 +13,7 @@ import NewsDetail from "./pages/NewsDetail";
 import Videos from "./pages/Videos";
 import VideoDetail from "./pages/VideoDetail";
 import Gallery from "./pages/Gallery";
+import History from "./pages/History";
 import Contact from "./pages/Contact";
 import Login from "./pages/Login";
 import MemberDashboard from "./pages/MemberDashboard";
@@ -73,6 +74,7 @@ export default function App() {
       <Route path="/videos" component={Videos} />
       <Route path="/videos/:id" component={VideoDetail} />
       <Route path="/gallery" component={Gallery} />
+      <Route path="/history" component={History} />
       <Route path="/contact" component={Contact} />
       <Route path="/login" component={Login} />
       <Route path="/member/dashboard" component={MemberDashboard} />

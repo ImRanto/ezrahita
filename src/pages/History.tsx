@@ -1,0 +1,160 @@
+import { ArrowRight, CalendarDays, Heart, Music2, Users } from "lucide-react";
+import Layout from "../components/Layout";
+import PageHero from "../components/PageHero";
+import SectionHeading from "../components/SectionHeading";
+import Button from "../components/Button";
+import { useI18n } from "../Langue";
+
+const timeline = [
+  {
+    year: "1961",
+    title: "Les premières voix",
+    titleMg: "Ny feo voalohany",
+    text: "Une histoire commence autour d'une même envie : chanter ensemble et faire vivre la foi par la musique.",
+    textMg: "Nanomboka tamin'ny faniriana iray ny tantara : ny hiara-hihira sy hampita ny finoana amin'ny alalan'ny mozika.",
+    image: "/images/hero1.jpg",
+  },
+  {
+    year: "Au fil des années",
+    title: "Une famille qui grandit",
+    titleMg: "Fianakaviana mihalehibe",
+    text: "Des générations de choristes se succèdent, transmettant un répertoire, une exigence et un esprit de famille.",
+    textMg: "Mifandimby ny taranaky ny mpihira, mampita repertory, fahaiza-manao ary toe-tsaina maha-fianakaviana.",
+    image: "/images/Album/Repetition/repetition-13.jpg",
+  },
+  {
+    year: "2014",
+    title: "Une nouvelle impulsion",
+    titleMg: "Hery vaovao",
+    text: "Ezrahita affirme son identité : une chorale ouverte, exigeante et profondément attachée aux liens qui se créent par la voix.",
+    textMg: "Nanamafy ny maha-izy azy i Ezrahita : antoko mpihira misokatra, mitaky kalitao ary manome lanja ny fifandraisana ateraky ny feo.",
+    image: "/images/about-chorale.jpg",
+  },
+  {
+    year: "Aujourd'hui",
+    title: "65 ans de voix partagées",
+    titleMg: "65 taona nizara feo",
+    text: "Concerts, répétitions, rencontres et nouveaux talents font continuer cette histoire, une note après l'autre.",
+    textMg: "Ny fampisehoana, fanazaran-tena, fihaonana ary talenta vaovao no manohy ity tantara ity, naoty iray isaky ny mandeha.",
+    image: "/images/hero2.jpg",
+  },
+];
+
+export default function History() {
+  const { locale } = useI18n();
+  const mg = locale === "mg";
+
+  return (
+    <Layout>
+      <main>
+        <PageHero
+          eyebrow={mg ? "Ny tantaranay" : "Notre histoire"}
+          title={
+            <>
+              {mg ? "Tantara iray," : "Une histoire,"}
+              <br />
+              <span className="text-[#ffb5b1]">{mg ? "feo maro." : "des voix."}</span>
+            </>
+          }
+          text={
+            mg
+              ? "Hatramin'ny 1961, Ezrahita dia mampiray taranaka manodidina ny hira, ny finoana ary ny fifankatiavana."
+              : "Depuis 1961, Ezrahita réunit les générations autour du chant, de la foi et de la joie d'être ensemble."
+          }
+        />
+
+        <section className="relative py-[78px] md:py-[116px] overflow-hidden">
+          <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid lg:grid-cols-[0.9fr_1.1fr] items-center gap-[48px] lg:gap-[90px]">
+            <div className="relative min-h-[420px] md:min-h-[510px]">
+              <img
+                src="/images/Album/Concert/concert-21.jpg"
+                alt={mg ? "Antoko mpihira Ezrahita eny an-tsehatra" : "La chorale Ezrahita sur scène"}
+                className="absolute left-0 top-0 w-[72%] h-[330px] md:h-[410px] object-cover rounded-[42px_3px_42px_3px] saturate-[0.82]"
+              />
+              <img
+                src="/images/Album/Atelier/atelier-13.jpg"
+                alt={mg ? "Mpihira mandritra ny atrikasa" : "Des choristes pendant un atelier"}
+                className="absolute right-0 bottom-0 w-[48%] h-[220px] md:h-[270px] object-cover rounded-[3px_32px_3px_32px] border-[10px] border-white shadow-[0_18px_45px_rgba(2,49,103,0.16)] rotate-3"
+              />
+              <div className="absolute left-[8%] bottom-[42px] grid place-items-center w-[108px] h-[108px] rounded-full text-white bg-coral shadow-[0_15px_30px_rgba(216,17,45,0.23)]">
+                <div className="text-center">
+                  <Music2 size={19} className="mx-auto mb-1" />
+                  <span className="font-serif text-[25px] leading-[0.85] block">65<br /><small className="text-[11px] font-sans">{mg ? "taona" : "ans"}</small></span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="eyebrow">{mg ? "Ny lova" : "Un héritage vivant"}</div>
+              <h2 className="font-serif text-[clamp(2.6rem,5vw,4.8rem)] leading-[0.9] tracking-[-0.035em] font-semibold mt-4">
+                {mg ? "Ny feo iray dia " : "Une voix devient "}
+                <em className="not-italic text-coral">{mg ? "lova." : "une mémoire."}</em>
+              </h2>
+              <div className="w-[68px] h-1 my-[30px] bg-gradient-to-r from-cobalt to-coral" />
+              <p className="max-w-[520px] text-muted text-[15px] leading-[1.85]">
+                {mg
+                  ? "Ny tantaran'i Ezrahita dia tsy voafetra amin'ny daty. Izy io dia mipetraka ao amin'ny feo ampianarina, ao amin'ny hira averimberina ary ao amin'ireo olona mifankahita indray isan-kerinandro."
+                  : "L'histoire d'Ezrahita ne se résume pas à des dates. Elle vit dans les voix que l'on forme, les chants que l'on reprend et les visages qui se retrouvent chaque semaine."}
+              </p>
+              <p className="max-w-[520px] mt-4 text-muted text-[15px] leading-[1.85]">
+                {mg
+                  ? "Ny taranaka tsirairay dia mitondra loko vaovao, nefa mitahiry ilay fototra iray : mihira miaraka mba hampifandray ny olona."
+                  : "Chaque génération apporte sa couleur, tout en gardant le même fil conducteur : chanter ensemble pour relier les personnes."}
+              </p>
+              <div className="flex flex-wrap gap-3 mt-7">
+                <span className="inline-flex items-center gap-2 py-2.5 px-3.5 rounded-full text-xs font-bold text-cobalt bg-[#eef3ff]"><Users size={14} /> {mg ? "Taranaka maro" : "Plusieurs générations"}</span>
+                <span className="inline-flex items-center gap-2 py-2.5 px-3.5 rounded-full text-xs font-bold text-coral bg-coral-soft"><Heart size={14} /> {mg ? "Fitiavana iombonana" : "Une passion commune"}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-[78px] md:py-[116px] bg-mist">
+          <div className="w-[min(980px,calc(100%-48px))] mx-auto">
+            <SectionHeading
+              eyebrow={mg ? "Dingana lehibe" : "Les grandes étapes"}
+              title={<>{mg ? "Naoty iray," : "Une note après l'autre,"}<br /><span className="text-coral">{mg ? "tantara iray." : "une histoire se construit."}</span></>}
+              text={mg ? "Ireo dingana mametraka ny dian'i Ezrahita hatramin'ny fiandohana ka hatramin'izao." : "Quelques repères qui racontent le chemin parcouru par Ezrahita, des débuts jusqu'à aujourd'hui."}
+            />
+
+            <div className="relative mt-14">
+              <div className="absolute left-[19px] top-4 bottom-4 w-px bg-cobalt/20 md:left-1/2 md:-translate-x-1/2" />
+              <div className="grid gap-10 md:gap-0">
+                {timeline.map((item, index) => (
+                  <article key={item.year} className={`relative grid md:grid-cols-2 md:gap-16 items-center ${index % 2 ? "md:text-right" : ""}`}>
+                    <div className={`pl-14 md:pl-0 ${index % 2 ? "md:order-2" : ""}`}>
+                      <div className={`inline-flex items-center gap-2 text-coral text-[11px] font-bold uppercase tracking-[0.16em] ${index % 2 ? "md:flex-row-reverse" : ""}`}>
+                        <CalendarDays size={14} /> {item.year}
+                      </div>
+                      <h3 className="mt-3 font-serif text-[clamp(1.8rem,3vw,2.7rem)] leading-[0.95] font-semibold">{mg ? item.titleMg : item.title}</h3>
+                      <p className="max-w-[420px] mt-3 text-muted text-[13px] leading-[1.75] md:ml-auto">{mg ? item.textMg : item.text}</p>
+                    </div>
+                    <div className={`relative mt-4 md:mt-0 pl-14 md:pl-0 ${index % 2 ? "md:order-1" : ""}`}>
+                      <div className="absolute left-[11px] top-5 z-[1] w-[17px] h-[17px] rounded-full border-4 border-mist bg-coral md:left-1/2 md:-translate-x-1/2" />
+                      <img src={item.image} alt="" className={`w-full h-[190px] md:h-[230px] object-cover shadow-[0_14px_32px_rgba(2,49,103,0.12)] ${index % 2 ? "rounded-[3px_30px_3px_30px]" : "rounded-[30px_3px_30px_3px]"} ${index === 1 ? "grayscale-[0.15]" : "saturate-[0.86]"}`} />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-[78px] md:py-[105px] text-white bg-ink">
+          <div className="w-[min(920px,calc(100%-48px))] mx-auto text-center">
+            <div className="eyebrow justify-center text-[#ffb5b1]">{mg ? "Rahampitso" : "La suite"}</div>
+            <h2 className="max-w-[700px] mx-auto mt-5 font-serif text-[clamp(2.6rem,6vw,5rem)] leading-[0.9] tracking-[-0.035em] font-semibold">
+              {mg ? "Mbola manoratra ny toko manaraka isika." : "Le prochain chapitre, nous l'écrivons ensemble."}
+            </h2>
+            <p className="max-w-[520px] mx-auto mt-6 text-white/65 leading-[1.75]">
+              {mg ? "Midira amin'ny tantara ary zarao aminay ny feonao." : "Rejoignez l'histoire et ajoutez votre voix à celles qui la font vivre."}
+            </p>
+            <Button href="/contact" variant="coral" className="mt-8">
+              {mg ? "Mifandraisa aminay" : "Nous rejoindre"} <ArrowRight size={15} />
+            </Button>
+          </div>
+        </section>
+      </main>
+    </Layout>
+  );
+}
