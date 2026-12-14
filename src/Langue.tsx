@@ -17,7 +17,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "nav.members": "Membres",
     "nav.membersDesc": "Choristes et musiciens du groupe",
     "nav.join": "Nous rejoindre",
-    "nav.activities": "Activités",
     "nav.events": "Événements",
     "nav.news": "Actualités",
     "nav.media": "Médias",
@@ -44,7 +43,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "nav.members": "Mpikambana",
     "nav.membersDesc": "Mpihira sy mpitendry mozika",
     "nav.join": "Hiara-miasa aminay",
-    "nav.activities": "Hetsika",
     "nav.events": "Zava-nitranga",
     "nav.news": "Vaovao",
     "nav.media": "Media",
@@ -146,7 +144,6 @@ export function getNavItems(locale: Locale) {
       ],
       footer: [fr ? "Nous rejoindre" : "Hiara-miasa aminay", "/contact"],
     },
-    [fr ? "Activités" : "Hetsika", "/voices"],
     [fr ? "Événements" : "Zava-nitranga", "/events"],
     [fr ? "Actualités" : "Vaovao", "/news"],
     {

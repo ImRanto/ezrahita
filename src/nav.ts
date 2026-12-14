@@ -29,7 +29,6 @@ export const navItems = [
     ],
     footer: ["Nous rejoindre", "/contact"],
   },
-  ["Activités", "/voices"],
   ["Événements", "/events"],
   ["Actualités", "/news"],
   {

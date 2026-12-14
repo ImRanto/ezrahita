@@ -153,11 +153,6 @@ export default function Home() {
                 </>
               }
               text={mg ? "Feo mizara efatra, fofonaina iray. Fantaro ireo feo mandrafitra ny antoko mpihiranay." : "Quatre pupitres, une seule respiration. Découvrez les voix qui composent notre chœur."}
-              action={
-                <Link href="/voices" className="text-link">
-                  {mg ? "Hahafantatra ny feo" : "Découvrir nos voix"} <ArrowRight size={15} />
-                </Link>
-              }
             />
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               {voices.map((voice) => {

@@ -5,7 +5,6 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Members from "./pages/Members";
 import MemberDetail from "./pages/MemberDetail";
-import Voices from "./pages/Voices";
 import Events from "./pages/Events";
 import EventDetail from "./pages/EventDetail";
 import News from "./pages/News";
@@ -66,7 +65,6 @@ export default function App() {
       <Route path="/about" component={About} />
       <Route path="/members" component={Members} />
       <Route path="/members/:id" component={MemberDetail} />
-      <Route path="/voices" component={Voices} />
       <Route path="/events" component={Events} />
       <Route path="/events/:id" component={EventDetail} />
       <Route path="/news" component={News} />
