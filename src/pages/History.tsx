@@ -109,6 +109,43 @@ export default function History() {
           </div>
         </section>
 
+        <section className="relative py-[70px] md:py-[96px] bg-white">
+          <div className="w-[min(980px,calc(100%-48px))] mx-auto">
+            <div className="relative overflow-hidden grid md:grid-cols-[0.72fr_1.28fr] items-stretch rounded-[26px] bg-[#f5f7fb] border border-line shadow-[0_20px_55px_rgba(2,49,103,0.08)]">
+              <div className="relative min-h-[250px] md:min-h-[320px] p-8 md:p-10 text-white bg-ink overflow-hidden">
+                <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full border border-white/15" />
+                <div className="absolute -right-4 -bottom-24 w-48 h-48 rounded-full border border-coral/40" />
+                <div className="relative z-[1] h-full flex flex-col justify-between">
+                  <div className="flex items-center justify-between text-white/55 text-[10px] font-bold uppercase tracking-[0.16em]">
+                    <span>{mg ? "Tany niandohana" : "À l'origine"}</span>
+                    <span>01</span>
+                  </div>
+                  <div>
+                    <div className="grid place-items-center w-[72px] h-[72px] mb-5 rounded-full text-coral bg-white font-serif text-[38px] leading-none shadow-[0_10px_25px_rgba(0,0,0,0.18)]">N</div>
+                    <p className="m-0 text-white/60 text-[11px] uppercase tracking-[0.16em]">{mg ? "Mpanorina" : "Fondateur"}</p>
+                    <h3 className="m-0 mt-1 font-serif text-[clamp(2.3rem,5vw,3.8rem)] leading-none">Nestor</h3>
+                  </div>
+                </div>
+              </div>
+              <div className="p-8 md:p-10 lg:p-12">
+                <div className="eyebrow">{mg ? "Ilay anarana voalohany" : "Le premier nom"}</div>
+                <h2 className="mt-4 font-serif text-[clamp(2rem,4vw,3.5rem)] leading-[0.92] tracking-[-0.03em] font-semibold">
+                  {mg ? "Ny tantara dia manomboka amin'ny olona iray." : "Une histoire commence par une personne."}
+                </h2>
+                <div className="w-[54px] h-1 my-6 bg-coral" />
+                <p className="max-w-[500px] m-0 text-muted text-[14px] leading-[1.8]">
+                  {mg
+                    ? "Ao amin'ity dikan-teny voalohany ity, Nestor no olona apetraka eo am-piandohan'ny tantaran'i Ezrahita : ilay anarana hitahirizana ny fahatsiarovana sy ny feo niforona tamin'ny 1961."
+                    : "Dans cette première version, Nestor est placé au commencement de l'histoire d'Ezrahita : le nom à retenir parmi les voix qui ont fait naître la chorale en 1961."}
+                </p>
+                <div className="inline-flex items-center gap-2 mt-6 py-2.5 px-3.5 rounded-full text-xs font-bold text-cobalt bg-white border border-line shadow-sm">
+                  <CalendarDays size={14} /> 1961 · {mg ? "Fiandohana" : "Fondation"}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="py-[78px] md:py-[116px] bg-mist">
           <div className="w-[min(980px,calc(100%-48px))] mx-auto">
             <SectionHeading
