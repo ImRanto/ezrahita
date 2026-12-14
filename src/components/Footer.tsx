@@ -1,11 +1,11 @@
 import { Youtube } from "lucide-react";
 import Brand from "./Brand";
 import FooterViewCount from "./FooterViewCount";
-import { footerNavItems } from "../nav";
 import { contactEmail, venue } from "../data";
+import { useI18n } from "../Langue";
 const whatsappNumber = "261341234567";
 const whatsappDisplay = "+261 34 12 345 67";
-const whatsappMessage = "Bonjour Ezrahita, ...";
+const whatsappMessage = "Manao ahoana Ezrahita, ...";
 const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
 function WhatsAppIcon({ size = 14 }) {
@@ -33,6 +33,26 @@ function FooterColumn({ title, children }) {
 }
 
 export default function Footer() {
+  const { locale, t } = useI18n();
+  const footerNavItems = locale === "fr"
+    ? [
+        ["Accueil", "/"],
+        ["Notre chorale", "/about"],
+        ["Membres", "/members"],
+        ["Événements", "/events"],
+        ["Actualités", "/news"],
+        ["Vidéos", "/videos"],
+        ["Galerie", "/gallery"],
+      ]
+    : [
+        ["Fandraisana", "/"],
+        ["Ny antoko mpihira", "/about"],
+        ["Mpikambana", "/members"],
+        ["Zava-nitranga", "/events"],
+        ["Vaovao", "/news"],
+        ["Horonan-tsary", "/videos"],
+        ["Galeria", "/gallery"],
+      ];
   return (
     <footer className="py-[70px] pb-[26px] text-white bg-[#07182d]">
       <div className="w-[min(1180px,calc(100%-48px))] mx-auto">
@@ -40,15 +60,15 @@ export default function Footer() {
           <div className="min-w-0 sm:col-span-2 lg:col-span-1">
             <Brand />
             <p className="max-w-[220px] mt-5 text-white/55 font-serif text-[25px] leading-[0.9]">
-              Une voix
-              <br />
-              Une communauté
-              <br />
-              Une passion
+              {locale === "mg" ? (
+                <>Feo iray<br />Fiarahamonina iray<br />Fitia mozika</>
+              ) : (
+                <>Une voix<br />Une communauté<br />Une passion</>
+              )}
             </p>
           </div>
 
-          <FooterColumn title="Navigation">
+          <FooterColumn title={t("footer.navigation")}>
             {footerNavItems.map(([label, href]) => (
               <a
                 key={href}
@@ -60,12 +80,12 @@ export default function Footer() {
             ))}
           </FooterColumn>
 
-          <FooterColumn title="Contact">
+          <FooterColumn title={t("footer.contact")}>
             <a
               href={venue.mapUrl}
               target="_blank"
               rel="noreferrer"
-              title="Voir sur Google Maps"
+              title={locale === "mg" ? "Hijery ao amin'ny Google Maps" : "Voir sur Google Maps"}
               className="group inline-flex items-start gap-1.5 text-white/56 text-xs transition-colors hover:text-white"
             >
               <span className="break-words underline decoration-white/25 underline-offset-[3px] transition-colors group-hover:decoration-white/70">
@@ -83,14 +103,14 @@ export default function Footer() {
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              title="Écrire sur WhatsApp"
+              title={locale === "mg" ? "Hanoratra amin'ny WhatsApp" : "Écrire sur WhatsApp"}
               className="text-white/56 text-xs transition-colors hover:text-white"
             >
               {whatsappDisplay}
             </a>
           </FooterColumn>
 
-          <FooterColumn title="Suivez-nous">
+          <FooterColumn title={t("footer.follow")}>
             <a href="https://www.facebook.com/AntokoMpihiraEzrahita" target="_blank" rel="noreferrer" className="text-white/56 text-xs transition-colors hover:text-white" >
               Facebook
             </a>
@@ -120,9 +140,9 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[15px] pt-6 border-t border-white/[0.11] text-white/40 text-[10px]">
-          <span>© 2026 Ezrahita. Tous droits réservés.</span>
+          <span>© 2026 Ezrahita. {t("footer.rights")}</span>
           <FooterViewCount />
-          <span>Fait de voix, de souffle et de liens.</span>
+          <span>{t("footer.tagline")}</span>
         </div>
       </div>
     </footer>

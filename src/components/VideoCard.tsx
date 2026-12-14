@@ -1,7 +1,10 @@
 import { Link } from "wouter";
 import { Play } from "lucide-react";
+import { localizeVideo, useI18n } from "../Langue";
 
 export default function VideoCard({ video, small = false }) {
+  const { locale } = useI18n();
+  const localized = localizeVideo(locale, video);
   return (
     <Link
       href={`/videos/${video.id}`}
@@ -11,7 +14,7 @@ export default function VideoCard({ video, small = false }) {
     >
       <img
         src={`https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`}
-        alt={video.title}
+        alt={localized.title}
         loading="lazy"
         className={`absolute inset-0 w-full h-full object-cover transition-transform duration-[550ms] ease-out-smooth group-hover:scale-[1.06] ${
           small ? "opacity-55" : "opacity-[0.62]"
@@ -33,7 +36,7 @@ export default function VideoCard({ video, small = false }) {
         }`}
       >
         <div className="flex items-center gap-2.5 text-coral text-[10px] font-extrabold uppercase tracking-[0.13em] before:content-[''] before:w-5 before:h-px before:bg-current">
-          {video.category} · {video.date}
+          {localized.category} · {video.date}
         </div>
         <h3
           className={`font-semibold leading-[0.9] ${
@@ -42,9 +45,9 @@ export default function VideoCard({ video, small = false }) {
               : "max-w-[650px] mt-[14px] mb-2.5 font-serif text-[clamp(2.5rem,5vw,4.7rem)] leading-[0.86] tracking-[-0.035em]"
           }`}
         >
-          {video.title}
+          {localized.title}
         </h3>
-        {!small && <p className="max-w-[580px] m-0 text-white/72 text-[13px] leading-[1.6]">{video.description}</p>}
+        {!small && <p className="max-w-[580px] m-0 text-white/72 text-[13px] leading-[1.6]">{localized.description}</p>}
       </div>
     </Link>
   );

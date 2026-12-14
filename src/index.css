@@ -32,6 +32,29 @@
   .mobile-menu-backdrop-enter {
     animation: mobile-menu-backdrop-in 320ms ease-out both;
   }
+
+  .language-transition-out {
+    animation: language-fade-out 180ms ease-in both;
+  }
+
+  .language-transition-in {
+    animation: language-fade-in 260ms ease-out both;
+  }
+}
+
+@keyframes language-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes language-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes mobile-menu-in {

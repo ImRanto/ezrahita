@@ -6,12 +6,15 @@ import FilterPills from "../components/FilterPills";
 import Lightbox from "../components/Lightbox";
 import Button from "../components/Button";
 import { albums, gallery } from "../data";
+import { localizeAlbum, useI18n } from "../Langue";
 
 const ALL_ALBUMS = "Tous les albums";
 const PHOTOS_PER_PAGE = 18;
 const LIKED_PHOTOS_KEY = "ezrahita-liked-photos";
 
 export default function Gallery() {
+  const { locale } = useI18n();
+  const mg = locale === "mg";
   const [lightbox, setLightbox] = useState(null);
   const [album, setAlbum] = useState(ALL_ALBUMS);
   const [visibleCount, setVisibleCount] = useState(PHOTOS_PER_PAGE);
@@ -22,7 +25,8 @@ export default function Gallery() {
       return new Set();
     }
   });
-  const filtered = album === ALL_ALBUMS ? gallery : gallery.filter((item) => item.album === album);
+  const allAlbums = mg ? "Ny galeria rehetra" : "Tous les albums";
+  const filtered = album === ALL_ALBUMS || album === allAlbums ? gallery : gallery.filter((item) => item.album === album);
   const visibleItems = filtered.slice(0, visibleCount);
   const totalLikes = gallery.filter((item) => likedPhotos.has(item.id)).length;
   const current = lightbox === null ? null : filtered[lightbox];
@@ -51,30 +55,31 @@ export default function Gallery() {
     <Layout>
       <main>
         <PageHero
-          eyebrow="En images"
+          eyebrow={mg ? "Sary" : "En images"}
           title={
             <>
-              Les moments
+              {mg ? "Ireo fotoana" : "Les moments"}
               <br />
-              <span className="text-[#ffb5b1]">entre les notes.</span>
+              <span className="text-[#ffb5b1]">{mg ? "eo anelanelan'ny naoty." : "entre les notes."}</span>
             </>
           }
-          text="Un aperçu des répétitions, des concerts et de la vie qui s'invente autour de la musique."
+          text={mg ? "Tantaran'ny famerenam-pianarana, fampisehoana ary fiainana manodidina ny mozika." : "Un aperçu des répétitions, des concerts et de la vie qui s'invente autour de la musique."}
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto">
             <FilterPills
-              options={[ALL_ALBUMS, ...albums.map((item) => item.title)]}
-              active={album}
+              options={[allAlbums, ...albums.map((item) => mg ? localizeAlbum(locale, item.title) : item.title)]}
+              active={mg ? (album === ALL_ALBUMS ? allAlbums : localizeAlbum(locale, album)) : album}
               onChange={(nextAlbum) => {
-                setAlbum(nextAlbum);
+                const original = mg ? (nextAlbum === allAlbums ? ALL_ALBUMS : (nextAlbum === "Atrikasa" ? "Atelier" : nextAlbum === "Fampisehoana" ? "Concert" : nextAlbum === "Hetsika" ? "Evenement" : nextAlbum === "Famerenam-pianarana" ? "Repetition" : nextAlbum)) : nextAlbum;
+                setAlbum(original);
                 setVisibleCount(PHOTOS_PER_PAGE);
                 setLightbox(null);
               }}
             />
 
             <div className="flex justify-end mb-4 text-xs font-semibold text-ink/60" aria-live="polite">
-              {totalLikes} {totalLikes === 1 ? "like" : "likes"} sur cet appareil
+              {totalLikes} {mg ? "tia" : "like"}{!mg && totalLikes === 1 ? "" : !mg ? "s" : ""} {mg ? "amin'ity fitaovana ity" : "sur cet appareil"}
             </div>
 
             <div className="grid grid-cols-3 gap-3">
@@ -86,12 +91,12 @@ export default function Gallery() {
                   <button
                     type="button"
                     onClick={() => setLightbox(index)}
-                    aria-label={`Ouvrir ${item.caption}`}
+                    aria-label={`${mg ? "Hanokatra" : "Ouvrir"} ${mg ? localizeAlbum(locale, item.caption) : item.caption}`}
                     className="absolute inset-0 w-full h-full cursor-pointer"
                   >
                     <img
                       src={item.image}
-                      alt={item.caption}
+                      alt={mg ? localizeAlbum(locale, item.caption) : item.caption}
                       loading="lazy"
                       className="w-full h-full object-cover transition-all duration-300 ease-out-smooth group-hover:scale-[1.06] group-hover:brightness-[0.7]"
                     />
@@ -99,7 +104,7 @@ export default function Gallery() {
                   <button
                     type="button"
                     onClick={() => toggleLike(item.id)}
-                    aria-label={likedPhotos.has(item.id) ? "Retirer le j'aime" : "Aimer cette photo"}
+                    aria-label={likedPhotos.has(item.id) ? (mg ? "Esory ny tiako" : "Retirer le j'aime") : (mg ? "Tiako ity sary ity" : "Aimer cette photo")}
                     aria-pressed={likedPhotos.has(item.id)}
                     className="absolute z-10 right-3 bottom-3 inline-flex items-center gap-1.5 min-w-12 h-9 px-2.5 rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75"
                   >
@@ -113,7 +118,7 @@ export default function Gallery() {
             {visibleCount < filtered.length && (
               <div className="flex justify-center mt-10">
                 <Button type="button" variant="ghost" onClick={() => setVisibleCount((count) => count + PHOTOS_PER_PAGE)}>
-                  Afficher la suite des photos
+                  {mg ? "Hampiseho ny sary manaraka" : "Afficher la suite des photos"}
                 </Button>
               </div>
             )}

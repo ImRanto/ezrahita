@@ -1,7 +1,10 @@
 import { Link } from "wouter";
 import { ArrowRight, MapPin } from "lucide-react";
+import { localizeEvent, useI18n } from "../Langue";
 
 export default function EventCard({ event }) {
+  const { locale } = useI18n();
+  const localized = localizeEvent(locale, event);
   return (
     <Link
       href={`/events/${event.id}`}
@@ -12,7 +15,7 @@ export default function EventCard({ event }) {
       <div className="relative h-[205px] overflow-hidden">
         <img
           src={event.image}
-          alt={event.title}
+          alt={localized.title}
           loading="lazy"
           className="w-full h-full object-cover transition-transform duration-[550ms] ease-out-smooth group-hover:scale-[1.06]"
         />
@@ -23,21 +26,21 @@ export default function EventCard({ event }) {
         >
           <strong className="font-serif text-[28px] leading-[0.75] font-semibold">{event.day}</strong>
           <small className="mt-1 text-coral text-[9px] font-extrabold tracking-[0.12em]">
-            {event.month}
+            {localized.month}
           </small>
         </div>
       </div>
       <div className="p-5">
         <div className="text-coral text-[10px] font-extrabold uppercase tracking-[0.12em]">
-          {event.featured ? "À venir · " : ""}{event.type}
+          {event.featured ? (locale === "mg" ? "Ho avy · " : "À venir · ") : ""}{localized.type}
         </div>
-        <h3 className="mt-[9px] mb-[11px] font-serif text-[27px] leading-[0.95] font-semibold">{event.title}</h3>
+        <h3 className="mt-[9px] mb-[11px] font-serif text-[27px] leading-[0.95] font-semibold">{localized.title}</h3>
         <div className={`flex items-center gap-1.5 text-[11px] ${event.featured ? "text-white/70" : "text-muted"}`}>
-          <MapPin size={13} /> {event.location}
+          <MapPin size={13} /> {localized.location}
         </div>
-        <p className={`mt-[13px] mb-4 text-xs leading-[1.55] ${event.featured ? "text-white/75" : "text-muted"}`}>{event.description}</p>
+        <p className={`mt-[13px] mb-4 text-xs leading-[1.55] ${event.featured ? "text-white/75" : "text-muted"}`}>{localized.description}</p>
         <span className={event.featured ? "inline-flex items-center gap-1.5 text-coral text-[11px] font-bold" : "text-link"}>
-          Voir l'événement <ArrowRight size={14} />
+          {locale === "mg" ? "Hijery ny zava-nitranga" : "Voir l'événement"} <ArrowRight size={14} />
         </span>
       </div>
     </Link>

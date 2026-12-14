@@ -3,9 +3,15 @@ import { Link, useLocation } from "wouter";
 import { ArrowRight, Mail, Menu, X } from "lucide-react";
 import Brand from "./Brand";
 import NavDropdown from "./NavDropdown";
-import { navItems, flatNavItems } from "../nav";
+import { getNavItems } from "../Langue";
+import { useI18n } from "../Langue";
 
 export default function Header() {
+  const { locale, setLocale, t } = useI18n();
+  const navItems = getNavItems(locale);
+  const flatNavItems = navItems.flatMap((item) =>
+    Array.isArray(item) ? [item] : item.items.map(({ label, href }) => [label, href])
+  );
   const [location] = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -30,7 +36,7 @@ export default function Header() {
       {open && (
         <button
           type="button"
-          aria-label="Fermer le menu"
+          aria-label={t("nav.close")}
           onClick={() => setOpen(false)}
           className="lg:hidden fixed inset-0 z-[1] bg-[#1d4ed8]/20 backdrop-blur-md mobile-menu-backdrop-enter"
         />
@@ -43,7 +49,7 @@ export default function Header() {
         <Brand />
 
         <nav
-          aria-label="Navigation principale"
+          aria-label={t("nav.main")}
           className="hidden lg:flex items-center gap-6 ml-auto"
         >
           {navItems.map((item) =>
@@ -69,12 +75,31 @@ export default function Header() {
           href="/contact"
           className="hidden lg:inline-flex items-center gap-2 py-2.5 px-[15px] ml-[26px] border border-current rounded-full text-xs font-bold opacity-95 transition duration-200 ease-out-smooth hover:opacity-100 hover:bg-coral hover:border-coral hover:text-white active:scale-[0.97]"
         >
-          <Mail size={14} /> Contactez-nous
+          <Mail size={14} /> {t("nav.contact")}
         </Link>
+
+        <div className="hidden lg:flex items-center rounded-full border border-current/30 p-1" aria-label="Langue">
+          <button
+            type="button"
+            aria-pressed={locale === "fr"}
+            onClick={() => setLocale("fr")}
+            className={`px-2 py-1 rounded-full text-[10px] font-bold transition ${locale === "fr" ? "bg-coral text-white" : "opacity-70 hover:opacity-100"}`}
+          >
+            FR
+          </button>
+          <button
+            type="button"
+            aria-pressed={locale === "mg"}
+            onClick={() => setLocale("mg")}
+            className={`px-2 py-1 rounded-full text-[10px] font-bold transition ${locale === "mg" ? "bg-coral text-white" : "opacity-70 hover:opacity-100"}`}
+          >
+            MG
+          </button>
+        </div>
 
         <button
           className="lg:hidden grid w-[42px] h-[42px] place-items-center text-current bg-transparent"
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-label={open ? t("nav.close") : t("nav.open")}
           aria-expanded={open}
           aria-controls="mobile-navigation"
           onClick={() => setOpen(!open)}
@@ -86,7 +111,7 @@ export default function Header() {
       {open && (
         <nav
           id="mobile-navigation"
-          aria-label="Navigation mobile"
+          aria-label={t("nav.mobile")}
           className="lg:hidden absolute z-[2] top-[78px] right-[18px] left-[18px] grid gap-1 p-3 border border-line rounded-2xl text-ink bg-white shadow-[0_20px_45px_rgba(11,31,58,0.22)] max-h-[calc(100dvh-100px)] overflow-y-auto mobile-menu-enter"
         >
           {flatNavItems.map(([label, href]) => (
@@ -104,8 +129,16 @@ export default function Header() {
             href="/contact"
             className="mt-[5px] py-[13px] px-3 rounded-[9px] text-[13px] font-bold text-center text-white bg-cobalt inline-flex items-center justify-center gap-2 transition duration-200 ease-out-smooth hover:bg-cobalt-dark active:scale-[0.97]"
           >
-            Contactez-nous <ArrowRight size={14} />
+            {t("nav.contact")} <ArrowRight size={14} />
           </Link>
+          <div className="mt-1 grid grid-cols-2 gap-1" aria-label="Langue">
+            <button type="button" aria-pressed={locale === "fr"} onClick={() => setLocale("fr")} className={`py-2.5 rounded-[9px] text-xs font-bold ${locale === "fr" ? "bg-coral text-white" : "bg-mist text-ink"}`}>
+              Français
+            </button>
+            <button type="button" aria-pressed={locale === "mg"} onClick={() => setLocale("mg")} className={`py-2.5 rounded-[9px] text-xs font-bold ${locale === "mg" ? "bg-coral text-white" : "bg-mist text-ink"}`}>
+              Malagasy
+            </button>
+          </div>
         </nav>
       )}
     </header>

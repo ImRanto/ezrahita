@@ -6,6 +6,7 @@ import Button from "../components/Button";
 import FormField from "../components/FormField";
 import Toast from "../components/Toast";
 import { contactEmail, venue } from "../data";
+import { useI18n } from "../Langue";
 
 const contactItems = [
   {
@@ -19,6 +20,8 @@ const contactItems = [
 ];
 
 export default function Contact() {
+  const { locale } = useI18n();
+  const mg = locale === "mg";
   const [sent, setSent] = useState(false);
 
   const submit = (e) => {
@@ -32,26 +35,25 @@ export default function Contact() {
     <Layout>
       <main>
         <PageHero
-          eyebrow="Parlons-nous"
+          eyebrow={mg ? "Andao hifampiresaka" : "Parlons-nous"}
           title={
             <>
-              Une question,
+              {mg ? "Fanontaniana," : "Une question,"}
               <br />
-              <span className="text-[#ffb5b1]">une envie, un mot.</span>
+              <span className="text-[#ffb5b1]">{mg ? "faniriana, teny iray." : "une envie, un mot."}</span>
             </>
           }
-          text="Vous souhaitez nous rejoindre, proposer un projet ou simplement nous écrire ? Nous serons heureux de vous lire."
+          text={mg ? "Te hiaraka aminay, hanolotra tetikasa na manoratra ihany? Faly izahay hamaky ny hafatrao." : "Vous souhaitez nous rejoindre, proposer un projet ou simplement nous écrire ? Nous serons heureux de vous lire."}
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid lg:grid-cols-[0.78fr_1.22fr] items-start gap-10 lg:gap-20">
             <div>
-              <div className="eyebrow">Nous contacter</div>
+              <div className="eyebrow">{mg ? "Mifandraisa aminay" : "Nous contacter"}</div>
               <h2 className="mt-[18px] mb-[25px] font-serif text-[clamp(2.6rem,5vw,5.3rem)] leading-[0.86] tracking-[-0.05em] font-semibold">
-                La porte est <span className="text-coral">ouverte.</span>
+                {mg ? "Misokatra " : "La porte est "} <span className="text-coral">{mg ? "ny varavarana." : "ouverte."}</span>
               </h2>
               <p className="max-w-[370px] text-muted leading-[1.7]">
-                La musique commence souvent par une conversation. Écrivez-nous, nous vous
-                répondrons avec plaisir.
+                {mg ? "Matetika ny mozika dia manomboka amin'ny resaka. Manorata aminay, hamaly anao izahay amin'ny fitiavana." : "La musique commence souvent par une conversation. Écrivez-nous, nous vous répondrons avec plaisir."}
               </p>
               <div className="grid gap-[19px] mt-[35px]">
                 {contactItems.map(({ icon: Icon, title, detail, href }) => (
@@ -60,19 +62,23 @@ export default function Contact() {
                       <Icon size={16} />
                     </div>
                     <div>
-                      <strong className="block mb-1 text-xs">{title}</strong>
+                      <strong className="block mb-1 text-xs">
+                        {mg
+                          ? (title === "Nous trouver" ? "Hitantsika" : title === "Nous écrire" ? "Hanoratra" : "Famerenam-pianarana")
+                          : title}
+                      </strong>
                       {href ? (
                         <a
                           href={href}
                           target="_blank"
                           rel="noreferrer"
-                          title="Voir sur Google Maps"
+                          title={mg ? "Hijery ao amin'ny Google Maps" : "Voir sur Google Maps"}
                           className="text-muted text-xs underline decoration-line underline-offset-[3px] transition-colors hover:text-cobalt hover:decoration-cobalt"
                         >
                           {detail}
                         </a>
                       ) : (
-                        <span className="text-muted text-xs">{detail}</span>
+                        <span className="text-muted text-xs">{mg && title === "Répétitions" ? "Isaky ny Sabotsy, 18h30" : detail}</span>
                       )}
                     </div>
                   </div>
@@ -85,31 +91,31 @@ export default function Contact() {
               className="p-[22px] sm:p-[33px] border border-line rounded-[22px] bg-white shadow-[0_17px_50px_rgba(11,31,58,0.07)]"
             >
               <div className="grid sm:grid-cols-2 gap-4">
-                <FormField label="Nom" id="name" required placeholder="Votre nom" />
+                <FormField label={mg ? "Anarana" : "Nom"} id="name" required placeholder={mg ? "Ny anaranao" : "Votre nom"} />
                 <FormField label="Email" id="email" type="email" required placeholder="vous@exemple.com" />
               </div>
-              <FormField label="Sujet" id="subject" as="select" defaultValue="rejoindre">
-                <option value="rejoindre">Rejoindre la chorale</option>
-                <option value="evenement">À propos d'un événement</option>
-                <option value="projet">Proposer un projet</option>
-                <option value="autre">Autre message</option>
+              <FormField label={mg ? "Lohahevitra" : "Sujet"} id="subject" as="select" defaultValue="rejoindre">
+                <option value="rejoindre">{mg ? "Hiaraka amin'ny antoko mpihira" : "Rejoindre la chorale"}</option>
+                <option value="evenement">{mg ? "Momba ny zava-nitranga" : "À propos d'un événement"}</option>
+                <option value="projet">{mg ? "Hanolotra tetikasa" : "Proposer un projet"}</option>
+                <option value="autre">{mg ? "Hafatra hafa" : "Autre message"}</option>
               </FormField>
               <FormField
-                label="Message"
+                label={mg ? "Hafatra" : "Message"}
                 id="message"
                 as="textarea"
                 required
-                placeholder="Écrivez votre message ici..."
+                placeholder={mg ? "Soraty eto ny hafatrao..." : "Écrivez votre message ici..."}
               />
               <Button type="submit" variant="primary">
-                Envoyer le message <Send size={15} />
+                {mg ? "Handefa hafatra" : "Envoyer le message"} <Send size={15} />
               </Button>
             </form>
           </div>
         </section>
       </main>
 
-      {sent && <Toast>Votre message a bien été préparé.</Toast>}
+      {sent && <Toast>{mg ? "Voaandamina tsara ny hafatrao." : "Votre message a bien été préparé."}</Toast>}
     </Layout>
   );
 }
