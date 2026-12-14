@@ -9,7 +9,7 @@ function Pill({ label, active, onClick }) {
       onClick={onClick}
       className={`py-[7px] px-[14px] rounded-full text-[11px] font-bold leading-none whitespace-nowrap transition-colors duration-150 ${
         active
-          ? "bg-cobalt text-white shadow-[0_3px_10px_rgba(29,78,216,0.28)]"
+          ? "bg-cobalt text-white shadow-[0_3px_10px_rgba(2,49,103,0.28)]"
           : "text-muted hover:text-cobalt hover:bg-[#eef3ff]"
       }`}
     >

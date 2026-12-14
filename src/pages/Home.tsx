@@ -36,7 +36,7 @@ function Hero() {
     <section
       className="relative isolate flex items-center min-h-[700px] md:min-h-[760px] pt-[135px] md:pt-[150px] pb-24 text-white bg-ink
         before:content-[''] before:absolute before:-z-20 before:inset-0 before:bg-[linear-gradient(90deg,rgba(8,25,48,0.92)_0%,rgba(8,25,48,0.68)_44%,rgba(8,25,48,0.28)_100%),url('/images/hero2.jpg')] before:bg-cover before:bg-center
-        after:content-[''] after:absolute after:-z-10 after:inset-0 after:pointer-events-none after:bg-[radial-gradient(circle_at_80%_30%,rgba(232,75,75,0.22),transparent_31%),linear-gradient(0deg,rgba(8,25,48,0.42),transparent_30%)]"
+        after:content-[''] after:absolute after:-z-10 after:inset-0 after:pointer-events-none after:bg-[radial-gradient(circle_at_80%_30%,rgba(216,17,45,0.22),transparent_31%),linear-gradient(0deg,rgba(8,25,48,0.42),transparent_30%)]"
     >
       <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid md:grid-cols-[minmax(0,1fr)_290px] md:items-end gap-10 md:gap-20">
         <Reveal className="max-w-[720px]">
@@ -105,7 +105,7 @@ export default function Home() {
                 loading="lazy"
                 className="w-[86%] h-[410px] lg:h-[520px] object-cover rounded-[3px_42px_3px_42px] saturate-[0.86]"
               />
-              <div className="absolute right-0 bottom-12 grid place-items-center w-[130px] h-[130px] rounded-full text-white bg-coral text-center shadow-[0_15px_30px_rgba(232,75,75,0.23)]">
+              <div className="absolute right-0 bottom-12 grid place-items-center w-[130px] h-[130px] rounded-full text-white bg-coral text-center shadow-[0_15px_30px_rgba(216,17,45,0.23)]">
                 <div>
                   <Sparkles size={20} className="mx-auto mb-1" />
                   <span className="font-serif text-[22px] leading-[0.9] block">

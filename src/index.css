@@ -12,7 +12,7 @@
     @apply bg-white text-ink font-sans antialiased;
   }
   ::selection {
-    @apply bg-[#cbdafc] text-ink;
+    @apply bg-[#D9E5F2] text-ink;
   }
 }
 

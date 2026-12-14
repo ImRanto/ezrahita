@@ -3,11 +3,11 @@ import type { ButtonHTMLAttributes, ComponentType, ReactNode } from "react";
 
 const VARIANTS = {
   primary:
-    "text-white bg-cobalt shadow-[0_8px_20px_rgba(29,78,216,0.18)] hover:bg-cobalt-dark hover:shadow-[0_12px_28px_rgba(29,78,216,0.24)]",
+    "text-white bg-cobalt shadow-[0_8px_20px_rgba(2,49,103,0.18)] hover:bg-cobalt-dark hover:shadow-[0_12px_28px_rgba(2,49,103,0.24)]",
   ghost:
     "text-ink border border-line bg-white/70 hover:border-cobalt hover:text-cobalt hover:bg-white",
   light: "text-ink bg-white hover:bg-[#f0f4ff]",
-  coral: "text-white bg-coral hover:bg-[#c93d3d]",
+  coral: "text-white bg-coral hover:bg-[#B30E25]",
   outline: "text-white border border-white/35 hover:bg-white/10",
 };
 

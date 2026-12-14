@@ -57,7 +57,7 @@ export default function StatStrip() {
             onClick={() => setSelectedGroup(index)}
             className={`min-w-0 flex-1 max-w-[190px] rounded-full border px-3 py-3 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold transition-colors ${
               selectedGroup === index
-                ? "border-cobalt/40 bg-[#eef3ff] text-cobalt shadow-[0_3px_10px_rgba(29,78,216,0.08)]"
+                ? "border-cobalt/40 bg-[#eef3ff] text-cobalt shadow-[0_3px_10px_rgba(2,49,103,0.08)]"
                 : "border-line bg-white/90 text-muted hover:border-cobalt/30 hover:bg-white hover:text-cobalt"
             }`}
           >

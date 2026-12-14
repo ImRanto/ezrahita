@@ -46,7 +46,7 @@ export default function About() {
                 alt="Chorale sur scène"
                 className="w-[86%] h-[410px] lg:h-[520px] object-cover rounded-[3px_42px_3px_42px] saturate-[0.86]"
               />
-              <div className="absolute right-0 bottom-12 grid place-items-center w-[130px] h-[130px] rounded-full text-white bg-coral text-center shadow-[0_15px_30px_rgba(232,75,75,0.23)]">
+              <div className="absolute right-0 bottom-12 grid place-items-center w-[130px] h-[130px] rounded-full text-white bg-coral text-center shadow-[0_15px_30px_rgba(216,17,45,0.23)]">
                 <div>
                   <Music2 size={20} className="mx-auto mb-1" />
                   <span className="font-serif text-[22px] leading-[0.9] block">

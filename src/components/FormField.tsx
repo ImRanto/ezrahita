@@ -6,7 +6,7 @@ import type {
 } from "react";
 
 const fieldClasses =
-  "w-full py-[13px] px-[14px] border border-line rounded-[10px] outline-none text-ink bg-[#fbfcfe] text-xs resize-y focus:border-cobalt focus:shadow-[0_0_0_3px_rgba(29,78,216,0.1)]";
+  "w-full py-[13px] px-[14px] border border-line rounded-[10px] outline-none text-ink bg-[#fbfcfe] text-xs resize-y focus:border-cobalt focus:shadow-[0_0_0_3px_rgba(2,49,103,0.1)]";
 
 type FormFieldProps = {
   label: ReactNode;

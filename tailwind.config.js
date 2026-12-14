@@ -4,12 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#0b1f3a",
-        "ink-soft": "#274060",
-        cobalt: "#1d4ed8",
-        "cobalt-dark": "#153b9e",
-        coral: "#e84b4b",
-        "coral-soft": "#fff0ef",
+        ink: "#023167",
+        "ink-soft": "#164578",
+        cobalt: "#023167",
+        "cobalt-dark": "#01264f",
+        coral: "#D8112D",
+        "coral-soft": "#FFF0F2",
         paper: "#ffffff",
         mist: "#f5f7fb",
         line: "#e5e9f0",

@@ -27,7 +27,7 @@ export default function VideoCard({ video, small = false }) {
             : "bg-[linear-gradient(0deg,rgba(11,31,58,0.96),rgba(11,31,58,0.05)_70%)]"
         }`}
       />
-      <span className="absolute z-[1] top-5 left-5 grid place-items-center w-11 h-11 rounded-full text-white bg-coral shadow-[0_8px_20px_rgba(232,75,75,0.3)]">
+      <span className="absolute z-[1] top-5 left-5 grid place-items-center w-11 h-11 rounded-full text-white bg-coral shadow-[0_8px_20px_rgba(216,17,45,0.3)]">
         <Play size={17} fill="currentColor" />
       </span>
       <div

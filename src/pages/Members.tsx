@@ -126,7 +126,7 @@ export default function Members() {
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={mg ? "Hitady mpikambana..." : "Rechercher un membre..."}
                     aria-label={mg ? "Hitady mpikambana" : "Rechercher un membre"}
-                    className="w-full h-[45px] pl-[43px] pr-4 border border-line rounded-full outline-none text-ink bg-white text-xs focus:border-cobalt focus:shadow-[0_0_0_3px_rgba(29,78,216,0.1)]"
+                    className="w-full h-[45px] pl-[43px] pr-4 border border-line rounded-full outline-none text-ink bg-white text-xs focus:border-cobalt focus:shadow-[0_0_0_3px_rgba(2,49,103,0.1)]"
                   />
                 </div>
                 {voiceOptions.map((item) => (

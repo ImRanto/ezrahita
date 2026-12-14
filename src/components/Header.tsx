@@ -38,7 +38,7 @@ export default function Header() {
           type="button"
           aria-label={t("nav.close")}
           onClick={() => setOpen(false)}
-          className="lg:hidden fixed inset-0 z-[1] bg-[#1d4ed8]/20 backdrop-blur-md mobile-menu-backdrop-enter"
+          className="lg:hidden fixed inset-0 z-[1] bg-[#023167]/20 backdrop-blur-md mobile-menu-backdrop-enter"
         />
       )}
       <div

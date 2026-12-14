@@ -81,7 +81,7 @@ export default function ScrollToTop() {
       title="Revenir en haut"
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`group fixed z-20 right-[22px] bottom-[22px] grid place-items-center w-[52px] h-[52px] rounded-full text-ink bg-white/90 backdrop-blur-md shadow-[0_10px_28px_rgba(11,31,58,0.16)] transition-all duration-[400ms] ease-out-smooth hover:-translate-y-1 hover:text-cobalt hover:shadow-[0_18px_36px_rgba(29,78,216,0.24)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 ${
+      className={`group fixed z-20 right-[22px] bottom-[22px] grid place-items-center w-[52px] h-[52px] rounded-full text-ink bg-white/90 backdrop-blur-md shadow-[0_10px_28px_rgba(11,31,58,0.16)] transition-all duration-[400ms] ease-out-smooth hover:-translate-y-1 hover:text-cobalt hover:shadow-[0_18px_36px_rgba(2,49,103,0.24)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 ${
         visible
           ? "opacity-100 translate-y-0 pointer-events-auto"
           : "opacity-0 translate-y-3 pointer-events-none"
