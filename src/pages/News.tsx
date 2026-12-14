@@ -5,34 +5,35 @@ import FilterPills from "../components/FilterPills";
 import NewsCard from "../components/NewsCard";
 import NewsTeaserCard from "../components/NewsTeaserCard";
 import { news } from "../data";
-
-const categories = [
-  "Toutes",
-  "Activités",
-  "Annonces",
-  "Coulisses",
-  "Concerts",
-  "Portraits",
-  "Communauté",
-];
+import { useI18n } from "../Langue";
 
 export default function News() {
-  const [filter, setFilter] = useState("Toutes");
-  const filtered = filter === "Toutes" ? news : news.filter((article) => article.category === filter);
+  const { locale } = useI18n();
+  const mg = locale === "mg";
+  const categories = mg
+    ? ["Rehetra", "Hetsika", "Fanambarana", "Ao ambadika", "Fampisehoana", "Tantara", "Fiarahamonina"]
+    : ["Toutes", "Activités", "Annonces", "Coulisses", "Concerts", "Portraits", "Communauté"];
+  const [filter, setFilter] = useState(mg ? "Rehetra" : "Toutes");
+  const keys: Record<string, string> = mg ? {
+    Rehetra: "Toutes", Hetsika: "Activités", Fanambarana: "Annonces",
+    "Ao ambadika": "Coulisses", Fampisehoana: "Concerts", Tantara: "Portraits", Fiarahamonina: "Communauté",
+  } : {};
+  const actualFilter = mg ? (keys[filter] ?? "Toutes") : filter;
+  const filtered = actualFilter === "Toutes" ? news : news.filter((article) => article.category === actualFilter);
 
   return (
     <Layout>
       <main>
         <PageHero
-          eyebrow="Le journal du chœur"
+          eyebrow={mg ? "Gazetin'ny antoko mpihira" : "Le journal du chœur"}
           title={
             <>
-              Les histoires
+              {mg ? "Ireo tantara" : "Les histoires"}
               <br />
-              <span className="text-[#ffb5b1]">qui résonnent.</span>
+              <span className="text-[#ffb5b1]">{mg ? "mandrehitra." : "qui résonnent."}</span>
             </>
           }
-          text="Actualités, portraits et coulisses : entrez dans la vie de notre communauté."
+          text={mg ? "Vaovao, tantara ary ao ambadika : midira amin'ny fiainan'ny fiarahamoninay." : "Actualités, portraits et coulisses : entrez dans la vie de notre communauté."}
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto">

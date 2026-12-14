@@ -4,39 +4,44 @@ import PageHero from "../components/PageHero";
 import FilterBar from "../components/FilterBar";
 import VideoCard from "../components/VideoCard";
 import { videos } from "../data";
-
-const periodOptions = ["Toutes", "Anciens", "Récents"];
-const groupOptions = ["Tous", "Ezrahita", "TAME"];
+import { useI18n } from "../Langue";
 
 export default function Videos() {
-  const [periodFilter, setPeriodFilter] = useState("Toutes");
-  const [groupFilter, setGroupFilter] = useState("Tous");
+  const { locale } = useI18n();
+  const mg = locale === "mg";
+  const [periodFilter, setPeriodFilter] = useState(mg ? "Rehetra" : "Toutes");
+  const [groupFilter, setGroupFilter] = useState(mg ? "Rehetra" : "Tous");
   const filtered = videos.filter(
     (video) =>
-      (periodFilter === "Toutes" ||
+      (periodFilter === "Toutes" || periodFilter === "Rehetra" ||
         (periodFilter === "Anciens" && video.period === "Ancien") ||
-        (periodFilter === "Récents" && video.period === "Récent")) &&
-      (groupFilter === "Tous" || video.group === groupFilter)
+        (periodFilter === "Taloha" && video.period === "Ancien") ||
+        (periodFilter === "Récents" && video.period === "Récent") ||
+        (periodFilter === "Vaovao" && video.period === "Récent")) &&
+      (groupFilter === "Tous" || groupFilter === "Rehetra" || video.group === groupFilter)
   );
 
   const selectGroup = (nextGroup) => {
     setGroupFilter(nextGroup);
-    if (nextGroup === "Tous") setPeriodFilter("Toutes");
+    if (nextGroup === "Tous" || nextGroup === "Rehetra") setPeriodFilter(mg ? "Rehetra" : "Toutes");
   };
+
+  const periodOptions = mg ? ["Rehetra", "Taloha", "Vaovao"] : ["Toutes", "Anciens", "Récents"];
+  const groupOptions = mg ? ["Rehetra", "Ezrahita", "TAME"] : ["Tous", "Ezrahita", "TAME"];
 
   return (
     <Layout>
       <main>
         <PageHero
-          eyebrow="Les vidéos du chœur"
+          eyebrow={mg ? "Horonan-tsary avy amin'ny antoko" : "Les vidéos du chœur"}
           title={
             <>
-              Nos voix
+              {mg ? "Ny feonay" : "Nos voix"}
               <br />
-              <span className="text-[#ffb5b1]">en mouvement.</span>
+              <span className="text-[#ffb5b1]">{mg ? "mihetsika." : "en mouvement."}</span>
             </>
           }
-          text="Clips, concerts et souvenirs en vidéo : retrouvez les moments qui font vivre Ezrahita."
+          text={mg ? "Hira, fampisehoana ary fahatsiarovana an-tsary: hitanao ireo fotoana manome aina an'i Ezrahita." : "Clips, concerts et souvenirs en vidéo : retrouvez les moments qui font vivre Ezrahita."}
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto">
@@ -73,12 +78,12 @@ export default function Videos() {
                 ) : (
                   <div className="grid place-items-center min-h-[260px] text-center">
                     <div>
-                      <p className="eyebrow">Bientôt disponible</p>
+                      <p className="eyebrow">{mg ? "Ho avy tsy ho ela" : "Bientôt disponible"}</p>
                       <h2 className="mt-3 font-serif text-[clamp(2.2rem,5vw,4rem)] leading-[0.9] font-semibold">
-                        Les clips arrivent bientôt.
+                        {mg ? "Ho avy ny horonan-tsary." : "Les clips arrivent bientôt."}
                       </h2>
                       <p className="max-w-[430px] mt-4 text-muted text-sm leading-[1.7]">
-                        De nouveau clips seront disponibles bientôt, rester avec nous.
+                        {mg ? "Mbola hisy horonan-tsary vaovao tsy ho ela, andao hiaraka aminay." : "De nouveaux clips seront disponibles bientôt, restez avec nous."}
                       </p>
                     </div>
                   </div>
@@ -87,12 +92,12 @@ export default function Videos() {
             ) : (
               <div className="grid place-items-center min-h-[300px] text-center">
                 <div>
-                  <p className="eyebrow">Bientôt disponible</p>
+                  <p className="eyebrow">{mg ? "Ho avy tsy ho ela" : "Bientôt disponible"}</p>
                   <h2 className="mt-3 font-serif text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.9] font-semibold">
-                    Les vidéos arrivent.
+                    {mg ? "Ho avy ny horonan-tsary." : "Les vidéos arrivent."}
                   </h2>
                   <p className="max-w-[430px] mt-4 text-muted text-sm leading-[1.7]">
-                    Les clips et concerts d'Ezrahita seront bientôt disponibles ici.
+                    {mg ? "Ho avy eto tsy ho ela ny hira sy fampisehoana an'i Ezrahita." : "Les clips et concerts d'Ezrahita seront bientôt disponibles ici."}
                   </p>
                 </div>
               </div>

@@ -4,6 +4,7 @@ import Layout from "../components/Layout";
 import PageHero from "../components/PageHero";
 import MemberCard from "../components/MemberCard";
 import { members } from "../data";
+import { useI18n } from "../Langue";
 
 const voiceOptions = ["Toutes", "1er", "2e", "3e", "Basse"];
 
@@ -22,8 +23,10 @@ const normalizeCategory = (value) =>
   )?.value || "Choriste";
 
 export default function Members() {
+  const { locale } = useI18n();
+  const mg = locale === "mg";
   const params = new URLSearchParams(window.location.search);
-  const initialVoice = params.get("voice") || "Toutes";
+  const initialVoice = params.get("voice") || (mg ? "Rehetra" : "Toutes");
   const [query, setQuery] = useState("");
   const [voice, setVoice] = useState(initialVoice);
   const [category, setCategory] = useState(() => normalizeCategory(params.get("category") || "Choriste"));
@@ -51,7 +54,11 @@ export default function Members() {
             .includes(query.toLowerCase()) &&
           member.category === category &&
           // Les musiciens ne sont rattachés à aucun pupitre.
-          (isMusicians || voice === "Toutes" || member.voice === voice)
+          (isMusicians ||
+            voice === "Toutes" ||
+            voice === "Rehetra" ||
+            member.voice === voice ||
+            (voice === "Basse" && member.voice === "4e"))
       ),
     [query, voice, category]
   );
@@ -65,26 +72,26 @@ export default function Members() {
     <Layout>
       <main>
         <PageHero
-          eyebrow="La communauté"
+          eyebrow={mg ? "Ny fiarahamonina" : "La communauté"}
           title={
             <>
-              Les visages
+              {mg ? "Ireo tarehy" : "Les visages"}
               <br />
-              <span className="text-[#ffb5b1]">du chœur.</span>
+              <span className="text-[#ffb5b1]">{mg ? "amin'ny antoko mpihira." : "du chœur."}</span>
             </>
           }
-          text="120 personnalités, 120 manières d'écouter, d'apprendre et de faire résonner la même histoire."
+          text={mg ? "Mpikambana 120, fomba 120 hihainoana, hianarana ary hampandre ny tantara iray." : "120 personnalités, 120 manières d'écouter, d'apprendre et de faire résonner la même histoire."}
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto">
             <div className="mb-[35px] space-y-3.5">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="text-muted text-[10px] font-bold uppercase tracking-[0.14em]">
-                  Catégorie
+                  {mg ? "Sokajy" : "Catégorie"}
                 </span>
                 <div
                   role="group"
-                  aria-label="Filtrer par catégorie"
+                  aria-label={mg ? "Sivana araka ny sokajy" : "Filtrer par catégorie"}
                   className="inline-flex flex-wrap items-center gap-1 p-1 border border-line rounded-full bg-mist"
                 >
                   {categoryOptions.map((option) => (
@@ -98,7 +105,7 @@ export default function Members() {
                           : "text-muted hover:text-cobalt"
                       }`}
                     >
-                      {option.label}
+                      {mg ? (option.value === "Choriste" ? "Mpihira" : "Mpitendry") : option.label}
                       <span
                         className={`text-[10px] ${
                           category === option.value ? "text-cobalt/60" : "text-muted/70"
@@ -117,8 +124,8 @@ export default function Members() {
                   <input
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Rechercher un membre..."
-                    aria-label="Rechercher un membre"
+                    placeholder={mg ? "Hitady mpikambana..." : "Rechercher un membre..."}
+                    aria-label={mg ? "Hitady mpikambana" : "Rechercher un membre"}
                     className="w-full h-[45px] pl-[43px] pr-4 border border-line rounded-full outline-none text-ink bg-white text-xs focus:border-cobalt focus:shadow-[0_0_0_3px_rgba(29,78,216,0.1)]"
                   />
                 </div>
@@ -135,14 +142,22 @@ export default function Members() {
                           : "border-line text-muted bg-white hover:border-cobalt hover:text-cobalt hover:bg-[#eef3ff]"
                     }`}
                   >
-                    {item === "Toutes" ? item : `${item} voix`}
+                    {mg
+                      ? ({
+                          Toutes: "Rehetra",
+                          "1er": "Feo I",
+                          "2e": "Feo II",
+                          "3e": "Feo III",
+                          Basse: "Feo IV",
+                        }[item])
+                      : (item === "Toutes" ? item : `${item} voix`)}
                   </button>
                 ))}
               </div>
 
               {isMusicians && (
                 <p className="text-muted text-[11px] italic">
-                  Les musiciens accompagnent le chœur : ils ne sont pas rattachés à un pupitre.
+                  {mg ? "Manampy ny antoko mpihira ny mpitendry: tsy voasokajy ho pupitra izy ireo." : "Les musiciens accompagnent le chœur : ils ne sont pas rattachés à un pupitre."}
                 </p>
               )}
             </div>
@@ -157,7 +172,7 @@ export default function Members() {
               <div className="grid place-items-center text-center min-h-[300px]">
                 <div>
                   <Search size={28} className="mx-auto text-muted" />
-                  <p className="mt-3 text-muted">Aucun membre ne correspond à votre recherche.</p>
+                  <p className="mt-3 text-muted">{mg ? "Tsy misy mpikambana mifanaraka amin'ny fikarohana." : "Aucun membre ne correspond à votre recherche."}</p>
                 </div>
               </div>
             )}

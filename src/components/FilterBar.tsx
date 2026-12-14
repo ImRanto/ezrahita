@@ -1,4 +1,5 @@
 import { Users, Clock } from "lucide-react";
+import { useI18n } from "../Langue";
 
 function Pill({ label, active, onClick }) {
   return (
@@ -34,13 +35,14 @@ export default function FilterBar({
   activePeriod,
   onPeriodChange,
 }) {
-  const showPeriod = activeGroup !== "Tous";
+  const { locale } = useI18n();
+  const showPeriod = activeGroup !== "Tous" && activeGroup !== "Rehetra";
 
   return (
     <div className="inline-flex max-w-full flex-wrap items-center justify-center rounded-full border border-line bg-white p-1.5 shadow-[0_10px_30px_-18px_rgba(11,31,58,0.35)]">
       <div className="flex flex-wrap items-center gap-1">
         <GroupLabel icon={<Users size={12} className="text-cobalt" />}>
-          Groupe
+          {locale === "mg" ? "Vondrona" : "Groupe"}
         </GroupLabel>
         {groupOptions.map((option) => (
           <Pill
@@ -54,7 +56,7 @@ export default function FilterBar({
       {showPeriod && (
         <div className="flex flex-wrap items-center gap-1 mt-1 md:mt-0 md:ml-1.5 md:border-l md:border-line md:pl-1.5">
           <GroupLabel icon={<Clock size={12} className="text-cobalt" />}>
-            Époque
+            {locale === "mg" ? "Vanim-potoana" : "Époque"}
           </GroupLabel>
           {periodOptions.map((option) => (
             <Pill

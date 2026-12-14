@@ -5,8 +5,11 @@ import BackLink from "../components/BackLink";
 import Button from "../components/Button";
 import NotFound from "./NotFound";
 import { getEvent } from "../data";
+import { localizeEvent, useI18n } from "../Langue";
 
 export default function EventDetail() {
+  const { locale } = useI18n();
+  const mg = locale === "mg";
   const [, params] = useRoute<{ id: string }>("/events/:id");
   const event = getEvent(params ? params.id : "");
   if (!event) return <NotFound />;
@@ -15,32 +18,31 @@ export default function EventDetail() {
     <Layout>
       <main className="pt-[150px] pb-[90px] md:pt-[160px] md:pb-[110px]">
         <div className="w-[min(1180px,calc(100%-48px))] mx-auto">
-          <BackLink href="/events">Retour aux événements</BackLink>
+          <BackLink href="/events">{mg ? "Hiverina amin'ny zava-nitranga" : "Retour aux événements"}</BackLink>
           <img
             src={event.image}
-            alt={event.title}
+            alt={mg ? localizeEvent(locale, event).title : event.title}
             className="w-full h-[45vh] md:h-[min(62vh,650px)] object-cover rounded-[4px_40px_4px_40px]"
           />
           <div className="grid lg:grid-cols-[0.7fr_1.3fr] gap-6 lg:gap-20 mt-10 md:mt-[52px]">
             <div>
               <div className="eyebrow">
-                {event.type} · {event.date}
+                {mg ? localizeEvent(locale, event).type : event.type} · {mg ? localizeEvent(locale, event).date : event.date}
               </div>
               <h1 className="mt-3 font-serif text-[clamp(3.2rem,6vw,6.5rem)] leading-[0.83] tracking-[-0.05em] font-semibold">
-                {event.title}
+                {mg ? localizeEvent(locale, event).title : event.title}
               </h1>
             </div>
             <div>
               <div className="flex items-center gap-1.5 mb-5 text-muted text-[11px]">
-                <MapPin size={15} /> {event.location}
+                <MapPin size={15} /> {mg ? localizeEvent(locale, event).location : event.location}
               </div>
-              <p className="m-0 text-muted text-[15px] leading-[1.8]">{event.description}</p>
+              <p className="m-0 text-muted text-[15px] leading-[1.8]">{mg ? localizeEvent(locale, event).description : event.description}</p>
               <p className="mt-[18px] text-muted text-[15px] leading-[1.8]">
-                Venez partager un moment de musique, de rencontres et d'émotions avec les voix
-                d'Ezrahita. L'entrée est ouverte à toutes et tous.
+                {mg ? "Avia hizara fotoana mozika, fihaonana ary fihetseham-po miaraka amin'ny feon'i Ezrahita. Misokatra ho an'ny rehetra ny fidirana." : "Venez partager un moment de musique, de rencontres et d'émotions avec les voix d'Ezrahita. L'entrée est ouverte à toutes et tous."}
               </p>
               <Button href="/contact" variant="primary" className="mt-[30px]">
-                Nous écrire <ArrowRight size={15} />
+                {mg ? "Hanoratra" : "Nous écrire"} <ArrowRight size={15} />
               </Button>
             </div>
           </div>

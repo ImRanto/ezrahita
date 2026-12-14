@@ -1,7 +1,10 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
+import { localizeNews, useI18n } from "../Langue";
 
 export default function NewsTeaserCard({ article }) {
+  const { locale } = useI18n();
+  const localized = localizeNews(locale, article);
   return (
     <Link
       href={`/news/${article.id}`}
@@ -10,21 +13,21 @@ export default function NewsTeaserCard({ article }) {
       <div className="relative h-[205px] overflow-hidden">
         <img
           src={article.image}
-          alt={article.title}
+          alt={localized.title}
           loading="lazy"
           className="w-full h-full object-cover transition-transform duration-[550ms] ease-out-smooth group-hover:scale-[1.06]"
         />
       </div>
       <div className="p-5">
         <div className="text-coral text-[10px] font-extrabold uppercase tracking-[0.12em]">
-          {article.category} · {article.date}
+          {localized.category} · {localized.date}
         </div>
         <h3 className="mt-[9px] mb-[11px] font-serif text-[27px] leading-[0.95] font-semibold">
-          {article.title}
+          {localized.title}
         </h3>
-        <p className="mt-[13px] mb-4 text-muted text-xs leading-[1.55]">{article.excerpt}</p>
+        <p className="mt-[13px] mb-4 text-muted text-xs leading-[1.55]">{localized.excerpt}</p>
         <span className="text-link">
-          Lire l'article <ArrowRight size={14} />
+          {locale === "mg" ? "Hamaky ny lahatsoratra" : "Lire l'article"} <ArrowRight size={14} />
         </span>
       </div>
     </Link>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { stats } from "../data";
+import { useI18n } from "../Langue";
 
 const BORDER_CLASSES = [
   "border-r border-line",
@@ -16,6 +17,8 @@ function createRandomCounts() {
 }
 
 export default function StatStrip() {
+  const { locale } = useI18n();
+  const mg = locale === "mg";
   const [selectedGroup, setSelectedGroup] = useState<number | null>(null);
   const [memberCounts] = useState(createRandomCounts);
 
@@ -33,8 +36,10 @@ export default function StatStrip() {
             </div>
             <div className="mt-[7px] text-muted text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em]">
               {index === 0 && selectedGroup !== null
-                ? `Choristes · ${GROUPS[selectedGroup]} · provisoire`
-                : stat.label}
+                ? `${mg ? "Mpihira" : "Choristes"} · ${GROUPS[selectedGroup]} · ${mg ? "vonjimaika" : "provisoire"}`
+                : mg
+                  ? (index === 0 ? "Mpihira mavitrika" : index === 1 ? "Fampisehoana isan-taona" : "Taona nisiana")
+                  : stat.label}
             </div>
           </div>
         ))}
