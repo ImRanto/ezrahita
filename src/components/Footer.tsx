@@ -63,7 +63,7 @@ export default function Footer() {
             <Brand />
             <p className="max-w-[220px] mt-5 text-white/55 font-serif text-[25px] leading-[0.9]">
               {locale === "mg" ? (
-                <>Feo iray<br />Fiarahamonina iray<br />Fitia mozika</>
+                <>Feo iray <br />Fiarahamonina iray <br />Fitiavana mozika</>
               ) : (
                 <>Une voix<br />Une communauté<br />Une passion</>
               )}

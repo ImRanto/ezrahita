@@ -59,7 +59,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "footer.contact": "Fifandraisana",
     "footer.follow": "Araho izahay",
     "footer.rights": "Zo rehetra voaaro.",
-    "footer.tagline": "Namboarina tamin'ny feo, fofonaina ary fifampitambesarana.",
+    "footer.tagline": "Namboarina tamin'ny feo, Fofon'aina ary fifampiankinana.",
   },
 };
 
@@ -251,22 +251,22 @@ export function localizeEvent(locale: Locale, event: any) {
   };
   const titles: Record<string, string> = {
     "10": "Fampisehoana lehibe isan-taona",
-    "1": "Fampisehoana famaranana taona",
-    "2": "Atrikasa fifanakalozan-kevitra miaraka amin'i Général Désiré RAMAKAVELO",
+    "1": "Fampisehoana mamaranana ny taona",
+    "2": "Atrik'asa fifanakalozan-kevitra miaraka amin'ny Jeneraly Désiré RAMAKAVELO",
     "3": "Fiambenana Krismasy",
     "4": "Fitsangatsanganana taorian'ny fampisehoana",
-    "5": "Alatsinainy Paska",
+    "5": "Alatsinain'ny Paska",
     "6": "Lalao baolina kitra FIOMBONANA",
     "7": "Sakafo atoandro an-kafaliana",
-    "8": "Lanoni'ny lalao video",
-    "9": "Fampisehoana Paska",
+    "8": "Lanonan'ny lalao video",
+    "9": "Fampisehoana ny andron'ny Paska",
   };
   const descriptions: Record<string, string> = {
-    "10": "Andao hihaona amin'ny 29 Novambra 2026, tahaka ny isantaona, ho an'ny fankalazana ny faha-65 taonantsika. Tonga maro!",
+    "10": "Andao hihaona amin'ny 29 Novambra 2026, tahaka ny isan-taona, ho an'ny fankalazana ny faha-65 taonantsika. Tonga maro!",
     "1": "Ny fampisehoana lehibe isan-taona mampiray ny repertory rehetra natsotsika tamin'ity taona ity.",
     "2": "Tolona misokatra ho an'ny rehetra hahafantarana ny tsiambaratelon'ny fifandraisana maharitra.",
-    "3": "Fiambenana iombonana miaraka amin'ny sakafo manokana.",
-    "4": "Namintina ny fitsangatsanganana Ezra hita taorian'ny fampisehoana lehibe.",
+    "3": "Fiambenana iombonana miaraka amin'ny sakafo miavaka.",
+    "4": "Namintina ny fitsangatsanganan'ny Ezrahita taorian'ny fampisehoana lehibe.",
     "5": "Sarimihetsika momba ny fitsangatsanganana Paska.",
     "6": "Fotoana fifanakalozan-kevitra ara-panatanjahantena.",
     "7": "Fandaharana feno hafaliana hankalazana ny andron'ny fahavaratra.",
@@ -328,7 +328,7 @@ export function localizeNews(locale: Locale, article: any) {
     "5": "Tantaran'ny fampisehoana fahavaratra",
     "6": "Atrikasa feo nandritra ny herinandro",
     "7": "Ezrahita sy ny namany",
-    "8": "Ora vaovao amin'ny famerenam-pianarana",
+    "8": "Ora vaovao amin'ny Famerenan-kira",
     "9": "Niverina ny mpitarika antoko Hery",
   };
   const excerpts: Record<string, string> = {
@@ -337,7 +337,7 @@ export function localizeNews(locale: Locale, article: any) {
     "3": "Fifampiarahana, fihomehezana ary famerenana ny fanazaran-tena ho an'ny mpihira taloha.",
     "4": "Tolakandro mahazatra, feno fanazaran-peo, fihomehezana ary fandrafetana ny endrika feo.",
     "5": "Feno mpijery ny fampisehoana isan-taona: misaotra ireo rehetra nirotsaka.",
-    "6": "Fiverenana amin'ny atrikasa mafy momba ny fofonaina sy ny fandrindrana ny feo.",
+    "6": "Fiverenana amin'ny atrikasa mafy momba ny Fofon'aina sy ny fandrindrana ny feo.",
     "7": "Ny vondrona sy ireo tanora mifaly mba ho iray sy haneho ny fifankatiavana.",
     "8": "Alarobia alina no fotoana fanazaran-tena vaovao mba hanamora ny fidiran'ny rehetra.",
     "9": "Hery niverina tamin'ny fanohizana ny asany nandritra ny roa ambin'ny folo taona tao Ezrahita.",

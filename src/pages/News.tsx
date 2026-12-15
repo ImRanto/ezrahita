@@ -34,6 +34,9 @@ export default function News() {
             </>
           }
           text={mg ? "Vaovao, tantara ary ao ambadika : midira amin'ny fiainan'ny fiarahamoninay." : "Actualités, portraits et coulisses : entrez dans la vie de notre communauté."}
+          illustration="/images/Jesus/Actualité.png"
+          illustrationAlt={mg ? "Sary maneho ny vaovao farany" : "Illustration des actualités"}
+          illustrationBackground
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto">

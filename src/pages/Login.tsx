@@ -31,7 +31,7 @@ export default function Login() {
           <span className="text-coral">{mg ? "eto amin'ny tranonao." : "chez vous."}</span>
         </h1>
         <p className="text-muted text-[13px] leading-[1.7]">
-          {mg ? "Midira mba hahita ny antokanao, ny famerenam-pianarana ary ny vaovao avy amin'ny antoko mpihira." : "Connectez-vous pour retrouver vos partitions, les répétitions et les nouvelles de la chorale."}
+          {mg ? "Midira mba hahita ny antokanao, ny Famerenan-kira ary ny vaovao avy amin'ny antoko mpihira." : "Connectez-vous pour retrouver vos partitions, les répétitions et les nouvelles de la chorale."}
         </p>
         <form onSubmit={submit}>
           <FormField label="Email" id="email" type="email" required placeholder="vous@exemple.com" />
