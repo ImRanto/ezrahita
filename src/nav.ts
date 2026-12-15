@@ -17,6 +17,11 @@ export const navItems = [
         description: "Notre histoire et notre mission",
       },
       {
+        label: "Histoire",
+        href: "/history",
+        description: "Les grandes étapes d'Ezrahita",
+      },
+      {
         label: "Membres",
         href: "/members",
         description: "Choristes et musiciens du groupe",
@@ -24,7 +29,6 @@ export const navItems = [
     ],
     footer: ["Nous rejoindre", "/contact"],
   },
-  ["Activités", "/voices"],
   ["Événements", "/events"],
   ["Actualités", "/news"],
   {
@@ -51,6 +55,7 @@ export const flatNavItems = navItems.flatMap((item) =>
 export const footerNavItems = [
   ["Accueil", "/"],
   ["Notre chorale", "/about"],
+  ["Histoire", "/history"],
   ["Membres", "/members"],
   ["Événements", "/events"],
   ["Actualités", "/news"],

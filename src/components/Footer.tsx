@@ -38,6 +38,7 @@ export default function Footer() {
     ? [
         ["Accueil", "/"],
         ["Notre chorale", "/about"],
+        ["Histoire", "/history"],
         ["Membres", "/members"],
         ["Événements", "/events"],
         ["Actualités", "/news"],
@@ -47,6 +48,7 @@ export default function Footer() {
     : [
         ["Fandraisana", "/"],
         ["Ny antoko mpihira", "/about"],
+        ["Tantara", "/history"],
         ["Mpikambana", "/members"],
         ["Zava-nitranga", "/events"],
         ["Vaovao", "/news"],

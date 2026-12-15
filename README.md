@@ -52,5 +52,5 @@ Palette et typographies reprises du site d'origine :
 
 ## Pages
 
-Accueil, Notre chorale, Membres (+ fiche membre), Activités (pupitres), Événements (+ fiche événement),
+Accueil, Notre chorale, Membres (+ fiche membre), Événements (+ fiche événement),
 Actualités (+ article), Galerie (avec visionneuse), Contact, Espace membre (connexion + tableau de bord).
