@@ -63,7 +63,10 @@ export default function Gallery() {
               <span className="text-[#ffb5b1]">{mg ? "eo anelanelan'ny naoty." : "entre les notes."}</span>
             </>
           }
-          text={mg ? "Tantaran'ny famerenam-pianarana, fampisehoana ary fiainana manodidina ny mozika." : "Un aperçu des répétitions, des concerts et de la vie qui s'invente autour de la musique."}
+          text={mg ? "Tantaran'ny Famerenan-kira, fampisehoana ary fiainana manodidina ny mozika." : "Un aperçu des répétitions, des concerts et de la vie qui s'invente autour de la musique."}
+          illustration="/images/Jesus/Gallery.png"
+          illustrationAlt={mg ? "Sary maneho ny galeria" : "Illustration de la galerie"}
+          illustrationBackground
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto">
@@ -71,7 +74,7 @@ export default function Gallery() {
               options={[allAlbums, ...albums.map((item) => mg ? localizeAlbum(locale, item.title) : item.title)]}
               active={mg ? (album === ALL_ALBUMS ? allAlbums : localizeAlbum(locale, album)) : album}
               onChange={(nextAlbum) => {
-                const original = mg ? (nextAlbum === allAlbums ? ALL_ALBUMS : (nextAlbum === "Atrikasa" ? "Atelier" : nextAlbum === "Fampisehoana" ? "Concert" : nextAlbum === "Hetsika" ? "Evenement" : nextAlbum === "Famerenam-pianarana" ? "Repetition" : nextAlbum)) : nextAlbum;
+                const original = mg ? (nextAlbum === allAlbums ? ALL_ALBUMS : (nextAlbum === "Atrikasa" ? "Atelier" : nextAlbum === "Fampisehoana" ? "Concert" : nextAlbum === "Hetsika" ? "Evenement" : nextAlbum === "Famerenan-kira" ? "Repetition" : nextAlbum)) : nextAlbum;
                 setAlbum(original);
                 setVisibleCount(PHOTOS_PER_PAGE);
                 setLightbox(null);

@@ -42,6 +42,9 @@ export default function Videos() {
             </>
           }
           text={mg ? "Hira, fampisehoana ary fahatsiarovana an-tsary: hitanao ireo fotoana manome aina an'i Ezrahita." : "Clips, concerts et souvenirs en vidéo : retrouvez les moments qui font vivre Ezrahita."}
+          illustration="/images/Jesus/Video.png"
+          illustrationAlt={mg ? "Sary maneho ny horonan-tsary" : "Illustration des vidéos"}
+          illustrationBackground
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto">

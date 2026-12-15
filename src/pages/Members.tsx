@@ -71,7 +71,7 @@ export default function Members() {
   return (
     <Layout>
       <main>
-        <PageHero
+        <PageHero 
           eyebrow={mg ? "Ny fiarahamonina" : "La communauté"}
           title={
             <>

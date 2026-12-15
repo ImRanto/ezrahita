@@ -61,6 +61,9 @@ export default function History() {
               ? "Hatramin'ny 1961, Ezrahita dia mampiray taranaka manodidina ny hira, ny finoana ary ny fifankatiavana."
               : "Depuis 1961, Ezrahita réunit les générations autour du chant, de la foi et de la joie d'être ensemble."
           }
+          illustration="/images/Jesus/Histoire.png"
+          illustrationAlt={mg ? "Sary maneho ny tantaran'i Ezrahita" : "Illustration de l'histoire d'Ezrahita"}
+          illustrationBackground
         />
 
         <section className="relative py-[78px] md:py-[116px] overflow-hidden">

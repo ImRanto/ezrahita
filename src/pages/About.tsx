@@ -14,8 +14,8 @@ const method = [
 ];
 
 const methodMg = [
-  ["01", "Mhaino", "Talohan'ny hitadiavana ny feony, mianatra mihaino ny feon'ny namany."],
-  ["02", "Mifofo", "Mitadiava fofonaina iombonana manome lalana ny feon-kira tsirairay."],
+  ["01", "Mihaino", "Talohan'ny hitadiavana ny feony, mianatra mihaino ny feon'ny namany."],
+  ["02", "Mifofo", "Mitadiava Fofon'aina iombonana manome lalana ny feon-kira tsirairay."],
   ["03", "Mizara", "Mandefa angovo, fahalalana ary fifaliana amin'ny fihirana."],
   ["04", "Mamiratra", "Mitondra mozika malala-tanana mihoatra ny rindrin'ny fanazaran-tena."],
 ];

@@ -39,7 +39,7 @@ export default function EventDetail() {
               </div>
               <p className="m-0 text-muted text-[15px] leading-[1.8]">{mg ? localizeEvent(locale, event).description : event.description}</p>
               <p className="mt-[18px] text-muted text-[15px] leading-[1.8]">
-                {mg ? "Avia hizara fotoana mozika, fihaonana ary fihetseham-po miaraka amin'ny feon'i Ezrahita. Misokatra ho an'ny rehetra ny fidirana." : "Venez partager un moment de musique, de rencontres et d'émotions avec les voix d'Ezrahita. L'entrée est ouverte à toutes et tous."}
+                {mg ? "Andao, hianoka mozika, hizara fihaonana ary Fihetsem-po miaraka amin'ny feon'i Ezrahita. Misokatra ho an'ny rehetra ny fidirana." : "Venez partager un moment de musique, de rencontres et d'émotions avec les voix d'Ezrahita. L'entrée est ouverte à toutes et tous."}
               </p>
               <Button href="/contact" variant="primary" className="mt-[30px]">
                 {mg ? "Hanoratra" : "Nous écrire"} <ArrowRight size={15} />

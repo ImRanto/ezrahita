@@ -44,9 +44,13 @@ export default function Contact() {
             </>
           }
           text={mg ? "Te hiaraka aminay, hanolotra tetikasa na manoratra ihany? Faly izahay hamaky ny hafatrao." : "Vous souhaitez nous rejoindre, proposer un projet ou simplement nous écrire ? Nous serons heureux de vous lire."}
+          illustration="/images/Jesus/Invitation%20.png"
+          illustrationAlt={mg ? "Sary manasa hiara-hiasa amin'i Ezrahita" : "Illustration invitant à rejoindre Ezrahita"}
+          illustrationBackground
+          illustrationBackgroundClassName="lg:hidden"
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
-          <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid lg:grid-cols-[0.78fr_1.22fr] items-start gap-10 lg:gap-20">
+          <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid lg:grid-cols-[0.7fr_1.6fr] items-start gap-10 lg:gap-20">
             <div>
               <div className="eyebrow">{mg ? "Mifandraisa aminay" : "Nous contacter"}</div>
               <h2 className="mt-[18px] mb-[25px] font-serif text-[clamp(2.6rem,5vw,5.3rem)] leading-[0.86] tracking-[-0.05em] font-semibold">
@@ -64,7 +68,7 @@ export default function Contact() {
                     <div>
                       <strong className="block mb-1 text-xs">
                         {mg
-                          ? (title === "Nous trouver" ? "Hitantsika" : title === "Nous écrire" ? "Hanoratra" : "Famerenam-pianarana")
+                          ? (title === "Nous trouver" ? "Hitantsika" : title === "Nous écrire" ? "Hanoratra" : "Famerenan-kira")
                           : title}
                       </strong>
                       {href ? (
@@ -86,31 +90,39 @@ export default function Contact() {
               </div>
             </div>
 
-            <form
-              onSubmit={submit}
-              className="p-[22px] sm:p-[33px] border border-line rounded-[22px] bg-white shadow-[0_17px_50px_rgba(11,31,58,0.07)]"
-            >
-              <div className="grid sm:grid-cols-2 gap-4">
-                <FormField label={mg ? "Anarana" : "Nom"} id="name" required placeholder={mg ? "Ny anaranao" : "Votre nom"} />
-                <FormField label="Email" id="email" type="email" required placeholder="vous@exemple.com" />
-              </div>
-              <FormField label={mg ? "Lohahevitra" : "Sujet"} id="subject" as="select" defaultValue="rejoindre">
-                <option value="rejoindre">{mg ? "Hiaraka amin'ny antoko mpihira" : "Rejoindre la chorale"}</option>
-                <option value="evenement">{mg ? "Momba ny zava-nitranga" : "À propos d'un événement"}</option>
-                <option value="projet">{mg ? "Hanolotra tetikasa" : "Proposer un projet"}</option>
-                <option value="autre">{mg ? "Hafatra hafa" : "Autre message"}</option>
-              </FormField>
-              <FormField
-                label={mg ? "Hafatra" : "Message"}
-                id="message"
-                as="textarea"
-                required
-                placeholder={mg ? "Soraty eto ny hafatrao..." : "Écrivez votre message ici..."}
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(150px,0.52fr)] items-stretch gap-6">
+              <form
+                onSubmit={submit}
+                className="p-[22px] sm:p-[33px] border border-line rounded-[22px] bg-white shadow-[0_17px_50px_rgba(11,31,58,0.07)]"
+              >
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <FormField label={mg ? "Anarana" : "Nom"} id="name" required placeholder={mg ? "Ny anaranao" : "Votre nom"} />
+                  <FormField label="Email" id="email" type="email" required placeholder="vous@exemple.com" />
+                </div>
+                <FormField label={mg ? "Lohahevitra" : "Sujet"} id="subject" as="select" defaultValue="rejoindre">
+                  <option value="rejoindre">{mg ? "Hiaraka amin'ny antoko mpihira" : "Rejoindre la chorale"}</option>
+                  <option value="evenement">{mg ? "Momba ny zava-nitranga" : "À propos d'un événement"}</option>
+                  <option value="projet">{mg ? "Hanolotra tetikasa" : "Proposer un projet"}</option>
+                  <option value="autre">{mg ? "Hafatra hafa" : "Autre message"}</option>
+                </FormField>
+                <FormField
+                  label={mg ? "Hafatra" : "Message"}
+                  id="message"
+                  as="textarea"
+                  required
+                  placeholder={mg ? "Soraty eto ny hafatrao..." : "Écrivez votre message ici..."}
+                />
+                <Button type="submit" variant="primary">
+                  {mg ? "Handefa hafatra" : "Envoyer le message"} <Send size={15} />
+                </Button>
+              </form>
+              <img
+                src="/images/Jesus/Invitation%20.png"
+                alt={mg ? "Sary manasa hiara-hiasa amin'i Ezrahita" : "Illustration invitant à rejoindre Ezrahita"}
+                className="hidden h-full w-full object-contain object-bottom lg:block"
+                loading="lazy"
               />
-              <Button type="submit" variant="primary">
-                {mg ? "Handefa hafatra" : "Envoyer le message"} <Send size={15} />
-              </Button>
-            </form>
+            </div>
           </div>
         </section>
       </main>
