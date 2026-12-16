@@ -15,7 +15,7 @@ export default function Brand({ className = "" }) {
         alt="Logo Ezrahita"
         className="w-[60px] h-[60px] p-1 object-contain rounded-[10px] bg-white shadow-[0_4px_12px_rgba(11,31,58,0.22)]"
       />
-      Ezrahita
+      <span>Ezrahita<small className="block mt-0.5 text-[8px] font-semibold tracking-[0.22em] uppercase opacity-65">Antoko Mpihira Ezrahita</small></span>
     </Link>
   );
 }

@@ -278,7 +278,7 @@ export function localizeEvent(locale: Locale, event: any) {
     Fév: "Feb", Février: "Feb",
     Mar: "Mar", Mars: "Mar",
     Avr: "Apr", Avril: "Apr",
-    Mai: "May", Mai: "May",
+    Mai: "May",
     Juin: "Juny",
     Juil: "Jol",
     Août: "Aug",
