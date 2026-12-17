@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Clock3, MapPin, MessageCircle, Send } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Church, Clock3, MapPin, MessageCircle, Send } from "lucide-react";
 import Layout from "../components/Layout";
 import PageHero from "../components/PageHero";
 import Button from "../components/Button";
@@ -8,26 +8,77 @@ import Toast from "../components/Toast";
 import { contactEmail, venue } from "../data";
 import { useI18n } from "../Langue";
 
-const contactItems = [
-  {
-    icon: MapPin,
-    title: "Nous trouver",
-    detail: `${venue.name}, ${venue.city}`,
-    href: venue.mapUrl,
-  },
-  { icon: MessageCircle, title: "Nous écrire", detail: contactEmail },
-  { icon: Clock3, title: "Répétitions", detail: "Chaque samedi, 18h30" },
-];
-
 export default function Contact() {
   const { locale } = useI18n();
   const mg = locale === "mg";
   const [sent, setSent] = useState(false);
 
-  const submit = (e) => {
+  const subjectLabels: Record<string, string> = mg
+    ? {
+        rejoindre: "Hiditra amin'ny fanompoana fiderana",
+        invitation: "Hanasa an'i Ezrahita amin'ny fotoam-pivavahana",
+        priere: "Fangataham-bavaka / fampaherezana",
+        autre: "Hafatra hafa",
+      }
+    : {
+        rejoindre: "Rejoindre le ministère de louange",
+        invitation: "Inviter Ezrahita à un culte",
+        priere: "Intention de prière / encouragement",
+        autre: "Autre message",
+      };
+
+  const contactItems = [
+    {
+      icon: MapPin,
+      title: mg ? "Toerana" : "Nous trouver",
+      detail: `${venue.name}, ${venue.city}`,
+      href: venue.mapUrl,
+      titleAttr: mg ? "Hijery ao amin'ny Google Maps" : "Voir sur Google Maps",
+    },
+    {
+      icon: Church,
+      title: mg ? "Fotoam-pivavahana (Alahady)" : "Cultes du dimanche",
+      detail: mg ? "6h30 – 9h00 sy 10h00 – 12h00" : "6h30 – 9h00 et 10h00 – 12h00",
+    },
+    {
+      icon: Clock3,
+      title: mg ? "Famerenan-kira" : "Répétitions",
+      detail: mg
+        ? "Sabotsy 17h00 – 18h30 · Alahady 15h30 – 17h00"
+        : "Samedi 17h00 – 18h30 · Dimanche 15h30 – 17h00",
+    },
+    {
+      icon: MessageCircle,
+      title: mg ? "Hanoratra" : "Nous écrire",
+      detail: contactEmail,
+      href: `mailto:${contactEmail}`,
+    },
+  ];
+
+  const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const subjectKey = String(data.get("subject") || "rejoindre");
+    const message = String(data.get("message") || "").trim();
+    const subjectText = subjectLabels[subjectKey] ?? subjectLabels.autre;
+
+    const mailBody = [
+      `${mg ? "Anarana" : "Nom"} : ${name}`,
+      `Email : ${email}`,
+      "",
+      message,
+    ].join("\n");
+
+    const mailtoUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(
+      `[Ezrahita] ${subjectText}`
+    )}&body=${encodeURIComponent(mailBody)}`;
+
+    window.location.href = mailtoUrl;
     setSent(true);
-    e.currentTarget.reset();
+    form.reset();
     window.setTimeout(() => setSent(false), 4500);
   };
 
@@ -40,56 +91,57 @@ export default function Contact() {
             <>
               {mg ? "Fanontaniana," : "Une question,"}
               <br />
-              <span className="text-[#ffb5b1]">{mg ? "faniriana, teny iray." : "une envie, un mot."}</span>
+              <span className="text-[#ffb5b1]">{mg ? "vavaka, hafatra." : "une prière, un mot."}</span>
             </>
           }
-          text={mg ? "Te hiaraka aminay, hanolotra tetikasa na manoratra ihany? Faly izahay hamaky ny hafatrao." : "Vous souhaitez nous rejoindre, proposer un projet ou simplement nous écrire ? Nous serons heureux de vous lire."}
+          text={
+            mg
+              ? "Te hanompo miaraka aminay, hanasa an'i Ezrahita amin'ny fotoam-pivavahana na hizara fangataham-bavaka ? Faly izahay mamaky ny hafatrao."
+              : "Rejoindre notre ministère de louange, inviter Ezrahita à un culte ou partager une intention de prière : nous serons heureux de vous lire."
+          }
           illustration="/images/Jesus/Invitation%20.png"
           illustrationAlt={mg ? "Sary manasa hiara-hiasa amin'i Ezrahita" : "Illustration invitant à rejoindre Ezrahita"}
           illustrationBackground
           illustrationBackgroundClassName="lg:hidden"
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
-          <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid lg:grid-cols-[0.7fr_1.6fr] items-start gap-10 lg:gap-20">
+          <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid lg:grid-cols-[0.75fr_1.55fr] items-start gap-10 lg:gap-20">
             <div>
               <div className="eyebrow">{mg ? "Mifandraisa aminay" : "Nous contacter"}</div>
               <h2 className="mt-[18px] mb-[25px] font-serif text-[clamp(2.6rem,5vw,5.3rem)] leading-[0.93] tracking-[-0.03em] font-semibold">
                 {mg ? "Misokatra " : "La porte est "} <span className="text-coral">{mg ? "ny varavarana." : "ouverte."}</span>
               </h2>
-              <p className="max-w-[370px] text-muted leading-[1.7]">
-                {mg ? "Matetika ny mozika dia manomboka amin'ny resaka. Manorata aminay, hamaly anao izahay amin'ny fitiavana." : "La musique commence souvent par une conversation. Écrivez-nous, nous vous répondrons avec plaisir."}
+              <p className="max-w-[370px] text-muted text-[14px] leading-[1.75]">
+                {mg
+                  ? "Ny fiderana no mampihaona antsika eo anatrehan'Andriamanitra sy amin'ny firahalahiana. Manorata aminay, hamaly anao amim-pitiavana izahay."
+                  : "La louange nous rassemble devant Dieu et dans la communion fraternelle. Écrivez-nous, nous vous répondrons avec joie."}
               </p>
               <div className="grid gap-[19px] mt-[35px]">
-                {contactItems.map(({ icon: Icon, title, detail, href }) => (
+                {contactItems.map(({ icon: Icon, title, detail, href, titleAttr }) => (
                   <div key={title} className="flex gap-[13px] items-start">
                     <div className="grid place-items-center w-[35px] h-[35px] rounded-[10px] text-cobalt bg-[#eef3ff] shrink-0">
                       <Icon size={16} />
                     </div>
                     <div>
-                      <strong className="block mb-1 text-xs">
-                        {mg
-                          ? (title === "Nous trouver" ? "Hitantsika" : title === "Nous écrire" ? "Hanoratra" : "Famerenan-kira")
-                          : title}
-                      </strong>
+                      <strong className="block mb-1 text-[13px]">{title}</strong>
                       {href ? (
                         <a
                           href={href}
-                          target="_blank"
-                          rel="noreferrer"
-                          title={mg ? "Hijery ao amin'ny Google Maps" : "Voir sur Google Maps"}
-                          className="text-muted text-xs underline decoration-line underline-offset-[3px] transition-colors hover:text-cobalt hover:decoration-cobalt"
+                          target={href.startsWith("http") ? "_blank" : undefined}
+                          rel={href.startsWith("http") ? "noreferrer" : undefined}
+                          title={titleAttr}
+                          className="text-muted text-[13px] underline decoration-line underline-offset-[3px] transition-colors hover:text-cobalt hover:decoration-cobalt break-all"
                         >
                           {detail}
                         </a>
                       ) : (
-                        <span className="text-muted text-xs">{mg && title === "Répétitions" ? "Isaky ny Sabotsy, 18h30" : detail}</span>
+                        <span className="text-muted text-[13px] leading-[1.5] block">{detail}</span>
                       )}
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-
             <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(150px,0.52fr)] items-stretch gap-6">
               <form
                 onSubmit={submit}
@@ -100,10 +152,10 @@ export default function Contact() {
                   <FormField label="Email" id="email" type="email" required placeholder="vous@exemple.com" />
                 </div>
                 <FormField label={mg ? "Lohahevitra" : "Sujet"} id="subject" as="select" defaultValue="rejoindre">
-                  <option value="rejoindre">{mg ? "Hiaraka amin'ny antoko mpihira" : "Rejoindre la chorale"}</option>
-                  <option value="evenement">{mg ? "Momba ny zava-nitranga" : "À propos d'un événement"}</option>
-                  <option value="projet">{mg ? "Hanolotra tetikasa" : "Proposer un projet"}</option>
-                  <option value="autre">{mg ? "Hafatra hafa" : "Autre message"}</option>
+                  <option value="rejoindre">{subjectLabels.rejoindre}</option>
+                  <option value="invitation">{subjectLabels.invitation}</option>
+                  <option value="priere">{subjectLabels.priere}</option>
+                  <option value="autre">{subjectLabels.autre}</option>
                 </FormField>
                 <FormField
                   label={mg ? "Hafatra" : "Message"}
@@ -126,8 +178,7 @@ export default function Contact() {
           </div>
         </section>
       </main>
-
-      {sent && <Toast>{mg ? "Voaandamina tsara ny hafatrao." : "Votre message a bien été préparé."}</Toast>}
+      {sent && <Toast>{mg ? "Hisokatra ny mailaka handefasana ny hafatrao." : "Ouverture de votre messagerie pour envoyer le message."}</Toast>}
     </Layout>
   );
 }
