@@ -34,7 +34,7 @@ export default function MemberDetail() {
               <div className="eyebrow">
                 {isMusician ? (mg ? "Mpitendry ao amin'ny antoko" : "Musicien de la chorale") : (mg ? "Mpikambana ao amin'ny antoko" : "Membre de la chorale")}
               </div>
-              <h1 className="mt-[14px] mb-2 font-serif text-[clamp(4rem,8vw,8rem)] leading-[0.78] tracking-[-0.06em] font-semibold">
+              <h1 className="mt-[14px] mb-2 font-serif text-[clamp(4rem,8vw,8rem)] leading-[0.9] tracking-[-0.03em] font-semibold">
                 {member.firstName}
                 {restOfName ? (
                   <>

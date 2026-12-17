@@ -30,7 +30,7 @@ export default function VideoDetail() {
             <div className="eyebrow">
               {mg ? localizeVideo(locale, video).category : video.category} · {video.date}
             </div>
-            <h1 className="mt-3.5 mb-5 font-serif text-[clamp(3.3rem,6vw,6.5rem)] leading-[0.83] tracking-[-0.055em] font-semibold">
+            <h1 className="mt-3.5 mb-5 font-serif text-[clamp(3.3rem,6vw,6.5rem)] leading-[0.92] tracking-[-0.03em] font-semibold">
               {video.title}
             </h1>
             <p className="text-muted text-[17px] leading-[1.8]">{mg ? localizeVideo(locale, video).description : video.description}</p>

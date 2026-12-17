@@ -31,15 +31,15 @@ export default function EventCard({ event }) {
         </div>
       </div>
       <div className="p-5">
-        <div className="text-coral text-[10px] font-extrabold uppercase tracking-[0.12em]">
+        <div className="text-coral text-[11px] font-extrabold uppercase tracking-[0.12em]">
           {event.featured ? (locale === "mg" ? "Ho avy · " : "À venir · ") : ""}{localized.type}
         </div>
         <h3 className="mt-[9px] mb-[11px] font-serif text-[27px] leading-[0.95] font-semibold">{localized.title}</h3>
-        <div className={`flex items-center gap-1.5 text-[11px] ${event.featured ? "text-white/70" : "text-muted"}`}>
+        <div className={`flex items-center gap-1.5 text-[13px] ${event.featured ? "text-white/75" : "text-muted"}`}>
           <MapPin size={13} /> {localized.location}
         </div>
-        <p className={`mt-[13px] mb-4 text-xs leading-[1.55] ${event.featured ? "text-white/75" : "text-muted"}`}>{localized.description}</p>
-        <span className={event.featured ? "inline-flex items-center gap-1.5 text-coral text-[11px] font-bold" : "text-link"}>
+        <p className={`mt-[13px] mb-4 text-[13px] leading-[1.6] ${event.featured ? "text-white/75" : "text-muted"}`}>{localized.description}</p>
+        <span className={event.featured ? "inline-flex items-center gap-1.5 text-coral text-[13px] font-bold" : "text-link"}>
           {locale === "mg" ? "Hijery ny zava-nitranga" : "Voir l'événement"} <ArrowRight size={14} />
         </span>
       </div>

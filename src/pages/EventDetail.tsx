@@ -29,7 +29,7 @@ export default function EventDetail() {
               <div className="eyebrow">
                 {mg ? localizeEvent(locale, event).type : event.type} · {mg ? localizeEvent(locale, event).date : event.date}
               </div>
-              <h1 className="mt-3 font-serif text-[clamp(3.2rem,6vw,6.5rem)] leading-[0.83] tracking-[-0.05em] font-semibold">
+              <h1 className="mt-3 font-serif text-[clamp(3.2rem,6vw,6.5rem)] leading-[0.92] tracking-[-0.03em] font-semibold">
                 {mg ? localizeEvent(locale, event).title : event.title}
               </h1>
             </div>

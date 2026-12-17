@@ -53,7 +53,7 @@ export default function Contact() {
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid lg:grid-cols-[0.7fr_1.6fr] items-start gap-10 lg:gap-20">
             <div>
               <div className="eyebrow">{mg ? "Mifandraisa aminay" : "Nous contacter"}</div>
-              <h2 className="mt-[18px] mb-[25px] font-serif text-[clamp(2.6rem,5vw,5.3rem)] leading-[0.86] tracking-[-0.05em] font-semibold">
+              <h2 className="mt-[18px] mb-[25px] font-serif text-[clamp(2.6rem,5vw,5.3rem)] leading-[0.93] tracking-[-0.03em] font-semibold">
                 {mg ? "Misokatra " : "La porte est "} <span className="text-coral">{mg ? "ny varavarana." : "ouverte."}</span>
               </h2>
               <p className="max-w-[370px] text-muted leading-[1.7]">

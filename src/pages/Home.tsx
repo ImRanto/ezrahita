@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Award, Heart, Music, Sparkles, Users } from "lucide-react";
 import Layout from "../components/Layout";
 import Reveal from "../components/Reveal";
 import StatStrip from "../components/StatStrip";
@@ -15,20 +15,20 @@ import { events, gallery, members, news, videos, voices } from "../data";
 import { localizeVoice, useI18n } from "../Langue";
 
 const valuesFr = [
-  ["♫", "Louange", "Mettre nos voix au service de Dieu et conduire les cœurs vers sa présence."],
-  ["✦", "Foi", "Grandir dans la Parole, la prière et la confiance en Jésus-Christ."],
-  ["◆", "Fraternité", "Accueillir chaque personne comme un frère ou une sœur dans la famille de Dieu."],
-  ["↗", "Service", "Servir l’Église avec humilité, fidélité et joie, sur scène comme dans la vie."],
-  ["◎", "Excellence", "Répéter avec sérieux pour offrir une louange sincère et généreuse."],
-];
+  [Music, "Louange", "Mettre nos voix au service de Dieu et conduire les cœurs vers sa présence."],
+  [Sparkles, "Foi", "Grandir dans la Parole, la prière et la confiance en Jésus-Christ."],
+  [Users, "Fraternité", "Accueillir chaque personne comme un frère ou une sœur dans la famille de Dieu."],
+  [Heart, "Service", "Servir l’Église avec humilité, fidélité et joie, sur scène comme dans la vie."],
+  [Award, "Excellence", "Répéter avec sérieux pour offrir une louange sincère et généreuse."],
+] as const;
 
 const valuesMg = [
-  ["♫", "Fiderana", "Apetrakay amin’ny fanompoana an’Andriamanitra ny feonay."],
-  ["✦", "Finoana", "Mitombo amin’ny Tenin’Andriamanitra sy amin’ny vavaka izahay."],
-  ["◆", "Firahalahiana", "Mandray ny tsirairay ho mpiray tampo ao amin’ny fianakavian’Andriamanitra."],
-  ["↗", "Fanompoana", "Manompo ny Fiangonana amim-panetren-tena sy amim-pifaliana."],
-  ["◎", "Fahatsarana", "Manao ny tsara indrindra mba hanolorana fiderana marina."],
-];
+  [Music, "Fiderana", "Apetrakay amin’ny fanompoana an’Andriamanitra ny feonay."],
+  [Sparkles, "Finoana", "Mitombo amin’ny Tenin’Andriamanitra sy amin’ny vavaka izahay."],
+  [Users, "Firahalahiana", "Mandray ny tsirairay ho mpiray tampo ao amin’ny fianakavian’Andriamanitra."],
+  [Heart, "Fanompoana", "Manompo ny Fiangonana amim-panetren-tena sy amim-pifaliana."],
+  [Award, "Fahatsarana", "Manao ny tsara indrindra mba hanolorana fiderana marina."],
+] as const;
 
 function Hero() {
   const { locale } = useI18n();
@@ -44,7 +44,7 @@ function Hero() {
           <div className="inline-flex gap-2.5 items-center mb-[26px] text-[#ffd8d6] text-[11px] font-bold tracking-[0.18em] before:content-[''] before:w-[30px] before:h-px before:bg-coral">
             {mg ? "FIDERANA · FINOANA · FIARAHAMONINA" : "LOUANGE · FOI · COMMUNAUTÉ"}
           </div>
-          <h1 className="font-serif text-[clamp(3.6rem,14vw,9.4rem)] font-semibold tracking-[-0.065em] leading-[0.82] md:leading-[0.79] m-0">
+          <h1 className="font-serif text-[clamp(3.6rem,14vw,9.4rem)] font-semibold tracking-[-0.03em] leading-[0.94] md:leading-[0.92] m-0">
             {mg ? "Fiderana" : "Chanter"}
             <br />
             <em className="not-italic text-[#ffb5b1]">
@@ -186,7 +186,7 @@ export default function Home() {
                   <h3 className="m-0 font-serif text-[29px] leading-none font-semibold">
                     {localized?.title ?? voice.title}
                   </h3>
-                  <p className="min-h-[48px] my-[11px] text-muted text-xs leading-[1.55]">
+                  <p className="min-h-[48px] my-[11px] text-muted text-[13px] leading-[1.6]">
                     {localized?.description ?? voice.description}
                   </p>
                   <span className="text-cobalt text-[11px] font-bold tracking-[0.1em] uppercase inline-flex items-center gap-1.5">
@@ -353,19 +353,19 @@ export default function Home() {
           <div className="relative w-[min(1180px,calc(100%-48px))] mx-auto grid lg:grid-cols-[1.1fr_repeat(5,1fr)] gap-4">
             <div className="col-span-2 lg:col-span-1 mb-2">
               <div className="eyebrow">{mg ? "Ny soatoavinay" : "Nos fondations"}</div>
-              <h2 className="max-w-[300px] mt-[18px] font-serif text-[clamp(2.6rem,5vw,5rem)] leading-[0.85] tracking-[-0.04em] font-semibold">
+              <h2 className="max-w-[300px] mt-[18px] font-serif text-[clamp(2.6rem,5vw,5rem)] leading-[0.94] tracking-[-0.03em] font-semibold">
                 {mg ? "Mihoatra ny antoko mpihira." : "Plus qu'une chorale."}
                 <br />
                 <span className="text-[#ffb5b1]">{mg ? "Fianakaviana ao amin’i Kristy." : "Une famille en Christ."}</span>
               </h2>
             </div>
-            {(mg ? valuesMg : valuesFr).map(([icon, title, text]) => (
+            {(mg ? valuesMg : valuesFr).map(([Icon, title, text]) => (
               <div key={title} className="py-5 px-[18px] border-l border-white/[0.18]">
-                <div className="grid place-items-center w-[37px] h-[37px] mb-14 rounded-full text-white bg-coral text-base">
-                  {icon}
+                <div className="grid place-items-center w-[37px] h-[37px] mb-14 rounded-full text-white bg-coral">
+                  <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
                 </div>
                 <h3 className="m-0 mb-2.5 font-serif text-2xl font-semibold">{title}</h3>
-                <p className="m-0 text-white/57 text-[11px] leading-[1.6]">{text}</p>
+                <p className="m-0 text-white/65 text-[13px] leading-[1.65]">{text}</p>
               </div>
             ))}
           </div>
