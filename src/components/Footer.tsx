@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Youtube } from "lucide-react";
 import Brand from "./Brand";
 import FooterViewCount from "./FooterViewCount";
@@ -44,6 +45,7 @@ export default function Footer() {
         ["Actualités", "/news"],
         ["Vidéos", "/videos"],
         ["Galerie", "/gallery"],
+        ["Espace membre", "/login"],
       ]
     : [
         ["Fandraisana", "/"],
@@ -54,6 +56,7 @@ export default function Footer() {
         ["Vaovao", "/news"],
         ["Horonan-tsary", "/videos"],
         ["Galeria", "/gallery"],
+        ["Toerana mpikambana", "/login"],
       ];
   return (
     <footer className="py-[70px] pb-[26px] text-white bg-[#07182d]">
@@ -72,13 +75,13 @@ export default function Footer() {
 
           <FooterColumn title={t("footer.navigation")}>
             {footerNavItems.map(([label, href]) => (
-              <a
+              <Link
                 key={href}
                 href={href}
                 className="text-white/56 text-xs transition-colors hover:text-white"
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </FooterColumn>
 
