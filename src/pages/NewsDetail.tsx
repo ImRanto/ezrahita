@@ -33,10 +33,10 @@ export default function NewsDetail() {
             </h1>
             <p className="text-muted text-[17px] leading-[1.8]">{mg ? localizeNews(locale, article).excerpt : article.excerpt}</p>
             <p className="text-ink-soft text-[15px] leading-[1.9] mt-6">
-              {mg ? "Misy fotoana manome endrika vaovao ny vanim-potoana iray. Famerenan-kira, fihaonana, na hira misokatra amin'ny fotoana mety. Ato amin'ny Ezrahita, tia mitantara ireo fotoana tsy hita foana avy ao amin'ny efitrano izahay, nefa manome aina ny mozika." : "Il y a des moments où une saison prend une autre dimension. Une répétition, une rencontre, une partition qui s'ouvre au bon moment. Chez Ezrahita, nous aimons raconter ces instants qui ne se voient pas toujours depuis la salle, mais qui font toute la musique."}
+              {mg ? "Ankoatra ny famerenan-kira, ny fihaonana tsirairay dia fotoana hitadiavana an'Andriamanitra, hivavahana ho an'ny hira fiderana ary hifampaherezana amin'ny finoana ao amin'ny FJKM Ambohimanandray Filadelfia." : "Au-delà des répétitions, chaque rencontre est l'occasion de chercher la face de Dieu, de porter nos cantiques dans la prière et de nous encourager mutuellement dans la foi."}
             </p>
             <p className="text-ink-soft text-[15px] leading-[1.9] mt-6">
-              {mg ? "Avia amin'ny fihaonana manaraka mba hizara ny tohiny. Misokatra foana ny varavarana ho an'ny tia mihaino, mihira ary miara-monina." : "Retrouvez-nous lors de nos prochains rendez-vous pour partager la suite de cette histoire. La porte est toujours ouverte à celles et ceux qui aiment écouter, chanter et faire communauté."}
+              {mg ? "Avia amin'ny fotoam-pivavahana sy fihaonana manaraka mba hiara-hidera ny Tompo. Misokatra hatrany ny varavarana ho an'izay te hihaino, hivavaka ary hihira ho an'Andriamanitra." : "Retrouvez-nous lors de nos prochains cultes et rendez-vous pour louer le Seigneur ensemble. Nos portes sont toujours ouvertes à celles et ceux qui souhaitent écouter, prier et chanter pour Dieu."}
             </p>
             <Button href="/events" variant="primary" className="mt-[30px]">
               {mg ? "Hijery ny zava-nitranga manaraka" : "Voir les prochains événements"} <ArrowRight size={15} />

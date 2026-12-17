@@ -66,7 +66,7 @@ export default function Footer() {
             <Brand />
             <p className="max-w-[220px] mt-5 text-white/55 font-serif text-[25px] leading-[0.9]">
               {locale === "mg" ? (
-                <>Feo iray <br />Fiarahamonina iray <br />Fitiavana mozika</>
+                <>Feo iray <br />Fianakaviana iray <br />Fiderana an'Andriamanitra</>
               ) : (
                 <>Une voix<br />Une communauté<br />Une louange</>
               )}
@@ -147,7 +147,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[15px] pt-6 border-t border-white/[0.11] text-white/55 text-xs">
           <span>© 2026 Ezrahita. {t("footer.rights")}</span>
           <FooterViewCount />
-          <span>{locale === "mg" ? "Hiderana an'Andriamanitra amin'ny fo iray." : "Chanter pour Dieu, servir l’Église, aimer notre prochain."}</span>
+          <span>{locale === "mg" ? "Mihira ho an'Andriamanitra, manompo ny Fiangonana, mitia ny namana." : "Chanter pour Dieu, servir l’Église, aimer notre prochain."}</span>
         </div>
       </div>
     </footer>

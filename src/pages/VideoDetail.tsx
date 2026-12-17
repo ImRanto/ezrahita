@@ -1,6 +1,8 @@
 import { useRoute } from "wouter";
+import { ArrowRight, BookOpen } from "lucide-react";
 import Layout from "../components/Layout";
 import BackLink from "../components/BackLink";
+import Button from "../components/Button";
 import NotFound from "./NotFound";
 import { getVideo } from "../data";
 import { localizeVideo, useI18n } from "../Langue";
@@ -10,6 +12,7 @@ export default function VideoDetail() {
   const mg = locale === "mg";
   const [, params] = useRoute<{ id: string }>("/videos/:id");
   const video = getVideo(params ? params.id : "");
+
   if (!video) return <NotFound />;
 
   return (
@@ -34,6 +37,27 @@ export default function VideoDetail() {
               {video.title}
             </h1>
             <p className="text-muted text-[17px] leading-[1.8]">{mg ? localizeVideo(locale, video).description : video.description}</p>
+
+            <div className="mt-8 p-6 rounded-2xl bg-mist border border-line">
+              <div className="inline-flex items-center gap-2 text-coral text-[11px] font-bold uppercase tracking-[0.15em]">
+                <BookOpen size={14} aria-hidden="true" />
+                {mg ? "Tenin'Andriamanitra · Salamo 104 : 33" : "Parole du cantique · Psaume 104 : 33"}
+              </div>
+              <blockquote className="mt-3 font-serif text-[clamp(1.35rem,2.6vw,1.9rem)] leading-[1.3] text-ink font-medium">
+                {mg
+                  ? "« Hihira ho an'i Jehovah aho, raha mbola velona koa ; hankalaza an'Andriamanitro aho, raha mbola miaina. »"
+                  : "« Je chanterai à l’Éternel tant que je vivrai ; je célébrerai mon Dieu tant que j’existerai. »"}
+              </blockquote>
+              <p className="mt-3 text-muted text-[13px] leading-[1.65]">
+                {mg
+                  ? "Hira fiderana atolotra ho voninahitr'Andriamanitra sy ho fampaherezana ny Fiangonana."
+                  : "Que ce chant fortifie votre foi et élève vos cœurs dans la louange."}
+              </p>
+            </div>
+
+            <Button href="/contact" variant="primary" className="mt-[30px]">
+              {mg ? "Hizara fangataham-bavaka na hanasa anay" : "Partager une prière ou nous inviter"} <ArrowRight size={15} />
+            </Button>
           </article>
         </div>
       </main>

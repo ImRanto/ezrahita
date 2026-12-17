@@ -8,34 +8,34 @@ import { useI18n } from "../Langue";
 const timeline = [
   {
     year: "1961",
-    title: "Les premières voix",
-    titleMg: "Ny feo voalohany",
-    text: "Une histoire commence autour d'une même envie : chanter ensemble et faire vivre la foi par la musique.",
-    textMg: "Nanomboka tamin'ny faniriana iray ny tantara : ny hiara-hihira sy hampita ny finoana amin'ny alalan'ny mozika.",
+    title: "Les premières voix pour Dieu",
+    titleMg: "Ny feo voalohany ho an'Andriamanitra",
+    text: "Au sein de la FJKM Ambohimanandray Filadelfia, des croyants s'unissent autour d'un même appel : louer Dieu et annoncer sa Parole par le chant.",
+    textMg: "Tao amin'ny FJKM Ambohimanandray Filadelfia, niara-nitsangana ireo mpino nanolo-tena hidera an'Andriamanitra sy hanambara ny Teniny amin'ny hira.",
     image: "/images/hero1.jpg",
   },
   {
     year: "Au fil des années",
-    title: "Une famille qui grandit",
-    titleMg: "Fianakaviana mihalehibe",
-    text: "Des générations de choristes se succèdent, transmettant un répertoire, une exigence et un esprit de famille.",
-    textMg: "Mifandimby ny taranaky ny mpihira, mampita repertory, fahaiza-manao ary toe-tsaina maha-fianakaviana.",
+    title: "Une lignée de chantres fidèles",
+    titleMg: "Taranaka mpidera mahatoky",
+    text: "Des générations de choristes et de musiciens se transmettent les cantiques, la discipline de la louange et la fraternité en Christ.",
+    textMg: "Mifandimby ny taranaky ny mpihira sy mpitendry, mampita ny hira fiderana, ny fahazotoana ary ny firahalahiana ao amin'i Kristy.",
     image: "/images/Album/Repetition/repetition-13.jpg",
   },
   {
     year: "2014",
-    title: "Une nouvelle impulsion",
-    titleMg: "Hery vaovao",
-    text: "Ezrahita affirme son identité : une chorale ouverte, exigeante et profondément attachée aux liens qui se créent par la voix.",
-    textMg: "Nanamafy ny maha-izy azy i Ezrahita : antoko mpihira misokatra, mitaky kalitao ary manome lanja ny fifandraisana ateraky ny feo.",
+    title: "Un nouvel élan dans le ministère",
+    titleMg: "Fandrosoana vaovao amin'ny fanompoana",
+    text: "Ezrahita renouvelle son engagement : unir excellence vocale, prière et accueil fraternel pour édifier l'Église et préparer les générations suivantes.",
+    textMg: "Nohavaozin'i Ezrahita ny fanolorantenany : mampiaraka ny fahaizana mihira, ny vavaka ary ny fandraisana olona hampandroso ny Fiangonana.",
     image: "/images/about-chorale.jpg",
   },
   {
     year: "Aujourd'hui",
-    title: "65 ans de voix partagées",
-    titleMg: "65 taona nizara feo",
-    text: "Concerts, répétitions, rencontres et nouveaux talents font continuer cette histoire, une note après l'autre.",
-    textMg: "Ny fampisehoana, fanazaran-tena, fihaonana ary talenta vaovao no manohy ity tantara ity, naoty iray isaky ny mandeha.",
+    title: "65 ans de grâce et de louange",
+    titleMg: "65 taona nitahian'Andriamanitra",
+    text: "Cultes, concerts d'évangélisation, répétitions et nouveaux chantres prolongent l'action de grâce : à Dieu seul soit la gloire.",
+    textMg: "Ny fotoam-pivavahana, fampisehoana ara-pilazantsara ary tanora vaovao no manohy ny fiderana : ho an'Andriamanitra irery ny voninahitra.",
     image: "/images/hero2.jpg",
   },
 ];
@@ -96,17 +96,17 @@ export default function History() {
               <div className="w-[68px] h-1 my-[30px] bg-gradient-to-r from-cobalt to-coral" />
               <p className="max-w-[520px] text-muted text-[15px] leading-[1.85]">
                 {mg
-                  ? "Ny tantaran'i Ezrahita dia tsy voafetra amin'ny daty. Izy io dia mipetraka ao amin'ny feo ampianarina, ao amin'ny hira averimberina ary ao amin'ireo olona mifankahita indray isan-kerinandro."
-                  : "L'histoire d'Ezrahita ne se résume pas à des dates. Elle vit dans les voix que l'on forme, les chants que l'on reprend et les visages qui se retrouvent chaque semaine."}
+                  ? "Ny tantaran'i Ezrahita dia fijoroana vavolombelona ny amin'ny fahasoavan'Andriamanitra : hita ao amin'ny hira fiderana, ny vavaka iombonana ary ireo taranaka manolo-tena isan-kerinandro."
+                  : "L'histoire d'Ezrahita témoigne d'abord de la fidélité de Dieu : elle vit dans les cantiques qui traversent les décennies, les prières partagées et les voix consacrées chaque semaine."}
               </p>
               <p className="max-w-[520px] mt-4 text-muted text-[15px] leading-[1.85]">
                 {mg
-                  ? "Ny taranaka tsirairay dia mitondra loko vaovao, nefa mitahiry ilay fototra iray : mihira miaraka mba hampifandray ny olona."
-                  : "Chaque génération apporte sa couleur, tout en gardant le même fil conducteur : chanter ensemble pour relier les personnes."}
+                  ? "Ny taranaka tsirairay dia mitondra hafanam-po vaovao, nefa mitahiry ilay iraka iray ihany : manandratra ny anaran'i Jesoa Kristy."
+                  : "Chaque génération apporte son zèle, tout en gardant la même vocation : élever le nom de Jésus-Christ et servir son Église."}
               </p>
               <div className="flex flex-wrap gap-3 mt-7">
                 <span className="inline-flex items-center gap-2 py-2.5 px-3.5 rounded-full text-xs font-bold text-cobalt bg-[#eef3ff]"><Users size={14} /> {mg ? "Taranaka maro" : "Plusieurs générations"}</span>
-                <span className="inline-flex items-center gap-2 py-2.5 px-3.5 rounded-full text-xs font-bold text-coral bg-coral-soft"><Heart size={14} /> {mg ? "Fitiavana iombonana" : "Une passion commune"}</span>
+                <span className="inline-flex items-center gap-2 py-2.5 px-3.5 rounded-full text-xs font-bold text-coral bg-coral-soft"><Heart size={14} /> {mg ? "Finoana iombonana" : "Une foi partagée"}</span>
               </div>
             </div>
           </div>
@@ -184,10 +184,10 @@ export default function History() {
           <div className="w-[min(920px,calc(100%-48px))] mx-auto text-center">
             <div className="eyebrow justify-center text-[#ffb5b1]">{mg ? "Rahampitso" : "La suite"}</div>
             <h2 className="max-w-[700px] mx-auto mt-5 font-serif text-[clamp(2.6rem,6vw,5rem)] leading-[0.9] tracking-[-0.035em] font-semibold">
-              {mg ? "Mbola manoratra ny toko manaraka isika." : "Le prochain chapitre, nous l'écrivons ensemble."}
+              {mg ? "Manohy manoratra tantaram-pinoana isika." : "Poursuivons ensemble cette œuvre de louange."}
             </h2>
             <p className="max-w-[520px] mx-auto mt-6 text-white/65 leading-[1.75]">
-              {mg ? "Midira amin'ny tantara ary zarao aminay ny feonao." : "Rejoignez l'histoire et ajoutez votre voix à celles qui la font vivre."}
+              {mg ? "Midira amin'ny fanompoana ary atolory ho an'Andriamanitra ny feonao." : "Rejoignez ce ministère et offrez votre voix pour annoncer la grâce de Dieu."}
             </p>
             <Button href="/contact" variant="coral" className="mt-8">
               {mg ? "Mifandraisa aminay" : "Nous rejoindre"} <ArrowRight size={15} />
