@@ -71,14 +71,14 @@ function Hero() {
         <div className="self-end p-4 md:p-5 border border-white/[0.22] rounded-[18px] bg-white/10 backdrop-blur-md md:animate-float">
           <p className="m-0 mb-[14px] text-white/68 text-xs leading-[1.6]">
             {mg
-              ? "Avy any Antananarivo, manao ny Famerenan-kira tsirairay ho toerana fihaonana izahay."
-              : "Depuis Antananarivo, nous faisons de chaque répétition un espace de rencontre."}
+              ? "Avy eto Antananarivo, ataonay ho fotoam-bavaka, fifampihainoana sy fiderana ny famerenan-kira tsirairay."
+              : "Depuis Antananarivo, chaque répétition est un temps de prière, d'écoute et de louange."}
           </p>
           <strong className="block text-white font-serif text-[30px] font-semibold leading-none">
             {mg ? "120 feo" : "120 voix"}
           </strong>
             <small className="block mt-2 text-[#ffb5b1] text-[10px] tracking-[0.12em] uppercase">
-            {mg ? "sy fitarihana iray" : "et une même direction"}
+            {mg ? "ho voninahitr'Andriamanitra" : "pour glorifier Dieu"}
           </small>
         </div>
       </div>
@@ -143,12 +143,12 @@ export default function Home() {
                 <div className="w-[68px] h-1 my-[30px] bg-gradient-to-r from-cobalt to-coral" />
                 <p className="max-w-[500px] text-muted text-[15px] leading-[1.8]">
                   {mg
-                    ? "Ezrahita dia traikefa maha-olona alohan'ny hoe antoko mozika. Mihaona izahay mba hianatra, hihaino ary hanangana zavatra mihoatra antsika : feo iraisana, velona sy malala-tanana."
+                    ? "Ezrahita dia antoko mpihira ara-pilazantsara manompo an'Andriamanitra amin'ny alalan'ny hira. Miaraka izahay hivavaka, hianatra ary hanambara ny fitiavan'i Kristy."
                     : "Ezrahita est une chorale évangélique qui met la musique au service de la foi. Nous nous retrouvons pour prier, apprendre, écouter et annoncer l’amour de Dieu par le chant."}
                 </p>
                 <p className="max-w-[500px] text-muted text-[15px] leading-[1.8] mt-4">
                   {mg
-                    ? "Any Antananarivo, samy manan-danja ny feo rehetra. Ny anay dia voasoratra miaraka."
+                    ? "Eto Antananarivo, samy manan-danja ny feo rehetra : iray fo izahay hanome voninahitra an'Andriamanitra sy hampahery ny Fiangonana."
                     : "À Antananarivo, chaque voix compte : ensemble, nous voulons glorifier Dieu et encourager son Église."}
                 </p>
                 <Link href="/about" className="text-link mt-6 inline-flex">
