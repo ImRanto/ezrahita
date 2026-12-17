@@ -1,4 +1,4 @@
-# Ezrahita — site de la chorale
+# Ezrahita (AME) — site de la chorale
 
 Reconstruction du site en **React + Vite + Tailwind CSS**, en composants réutilisables et 100% responsive.
 
