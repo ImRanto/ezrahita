@@ -66,7 +66,7 @@ export default function Header() {
                 {item[0]}
               </Link>
             ) : (
-              <NavDropdown key={item.label} label={item.label} items={item.items} />
+              <NavDropdown key={item.label} label={item.label} items={item.items} footer={"footer" in item ? item.footer : null} />
             )
           )}
         </nav>

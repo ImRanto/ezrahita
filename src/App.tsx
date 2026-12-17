@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Route, Switch, useLocation } from "wouter";
-import PageLoader from "./components/PageLoader";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Members from "./pages/Members";

@@ -19,13 +19,13 @@ export default function NewsTeaserCard({ article }) {
         />
       </div>
       <div className="p-5">
-        <div className="text-coral text-[10px] font-extrabold uppercase tracking-[0.12em]">
+        <div className="text-coral text-[11px] font-extrabold uppercase tracking-[0.12em]">
           {localized.category} · {localized.date}
         </div>
         <h3 className="mt-[9px] mb-[11px] font-serif text-[27px] leading-[0.95] font-semibold">
           {localized.title}
         </h3>
-        <p className="mt-[13px] mb-4 text-muted text-xs leading-[1.55]">{localized.excerpt}</p>
+        <p className="mt-[13px] mb-4 text-muted text-[13px] leading-[1.6]">{localized.excerpt}</p>
         <span className="text-link">
           {locale === "mg" ? "Hamaky ny lahatsoratra" : "Lire l'article"} <ArrowRight size={14} />
         </span>

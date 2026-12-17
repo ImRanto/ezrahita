@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Youtube } from "lucide-react";
 import Brand from "./Brand";
 import FooterViewCount from "./FooterViewCount";
@@ -24,7 +25,7 @@ const socialLinks = [
 function FooterColumn({ title, children }) {
   return (
     <div className="min-w-0">
-      <h3 className="mb-[17px] text-white text-[11px] font-bold uppercase tracking-[0.14em]">
+      <h3 className="mb-[17px] text-white text-xs font-bold uppercase tracking-[0.14em]">
         {title}
       </h3>
       <div className="grid gap-[11px]">{children}</div>
@@ -44,6 +45,7 @@ export default function Footer() {
         ["Actualités", "/news"],
         ["Vidéos", "/videos"],
         ["Galerie", "/gallery"],
+        ["Espace membre", "/login"],
       ]
     : [
         ["Fandraisana", "/"],
@@ -54,6 +56,7 @@ export default function Footer() {
         ["Vaovao", "/news"],
         ["Horonan-tsary", "/videos"],
         ["Galeria", "/gallery"],
+        ["Toerana mpikambana", "/login"],
       ];
   return (
     <footer className="py-[70px] pb-[26px] text-white bg-[#07182d]">
@@ -72,13 +75,13 @@ export default function Footer() {
 
           <FooterColumn title={t("footer.navigation")}>
             {footerNavItems.map(([label, href]) => (
-              <a
+              <Link
                 key={href}
                 href={href}
-                className="text-white/56 text-xs transition-colors hover:text-white"
+                className="text-white/65 text-[13px] transition-colors hover:text-white"
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </FooterColumn>
 
@@ -88,16 +91,16 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               title={locale === "mg" ? "Hijery ao amin'ny Google Maps" : "Voir sur Google Maps"}
-              className="group inline-flex items-start gap-1.5 text-white/56 text-xs transition-colors hover:text-white"
+              className="group inline-flex items-start gap-1.5 text-white/65 text-[13px] transition-colors hover:text-white"
             >
               <span className="break-words underline decoration-white/25 underline-offset-[3px] transition-colors group-hover:decoration-white/70">
                 FJKM Ambohimanandray Filadelfia
               </span>
             </a>
-            <span className="break-words text-white/56 text-xs">Antananarivo, Madagascar</span>
+            <span className="break-words text-white/65 text-[13px]">Antananarivo, Madagascar</span>
             <a
               href={`mailto:${contactEmail}`}
-              className="break-all text-white/56 text-xs transition-colors hover:text-white"
+              className="break-all text-white/65 text-[13px] transition-colors hover:text-white"
             >
               {contactEmail}
             </a>
@@ -106,21 +109,21 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               title={locale === "mg" ? "Hanoratra amin'ny WhatsApp" : "Écrire sur WhatsApp"}
-              className="text-white/56 text-xs transition-colors hover:text-white"
+              className="text-white/65 text-[13px] transition-colors hover:text-white"
             >
               {whatsappDisplay}
             </a>
           </FooterColumn>
 
           <FooterColumn title={t("footer.follow")}>
-            <a href="https://www.facebook.com/AntokoMpihiraEzrahita" target="_blank" rel="noreferrer" className="text-white/56 text-xs transition-colors hover:text-white" >
+            <a href="https://www.facebook.com/AntokoMpihiraEzrahita" target="_blank" rel="noreferrer" className="text-white/65 text-[13px] transition-colors hover:text-white" >
               Facebook
             </a>
             <a
               href="http://www.youtube.com/@ezrahita"
               target="_blank"
               rel="noreferrer"
-              className="text-white/56 text-xs transition-colors hover:text-white"
+              className="text-white/65 text-[13px] transition-colors hover:text-white"
             >
               YouTube
             </a>
@@ -141,7 +144,7 @@ export default function Footer() {
           </FooterColumn>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[15px] pt-6 border-t border-white/[0.11] text-white/40 text-[10px]">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[15px] pt-6 border-t border-white/[0.11] text-white/55 text-xs">
           <span>© 2026 Ezrahita. {t("footer.rights")}</span>
           <FooterViewCount />
           <span>{locale === "mg" ? "Hiderana an'Andriamanitra amin'ny fo iray." : "Chanter pour Dieu, servir l’Église, aimer notre prochain."}</span>

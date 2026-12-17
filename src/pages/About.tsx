@@ -97,7 +97,7 @@ export default function About() {
                     {num}
                   </div>
                   <h3 className="m-0 mb-2.5 font-serif text-2xl font-semibold">{title}</h3>
-                  <p className="m-0 text-muted text-[11px] leading-[1.6]">{text}</p>
+                  <p className="m-0 text-muted text-[13px] leading-[1.65]">{text}</p>
                 </div>
               ))}
             </div>

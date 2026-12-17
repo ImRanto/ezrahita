@@ -85,11 +85,11 @@ export default function Gallery() {
               {totalLikes} {mg ? "tia" : "like"}{!mg && totalLikes === 1 ? "" : !mg ? "s" : ""} {mg ? "amin'ity fitaovana ity" : "sur cet appareil"}
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {visibleItems.map((item, index) => (
                 <div
                   key={item.id}
-                  className="group relative h-[210px] sm:h-[280px] overflow-hidden rounded-[3px_16px_3px_16px]"
+                  className="group relative h-[240px] sm:h-[260px] lg:h-[280px] overflow-hidden rounded-[3px_16px_3px_16px]"
                 >
                   <button
                     type="button"

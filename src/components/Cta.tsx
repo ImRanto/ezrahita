@@ -11,7 +11,7 @@ export default function Cta() {
       <div className="relative z-[1] w-[min(1180px,calc(100%-48px))] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-10">
         <div>
           <div className="eyebrow text-[#ffb5b1]">{mg ? "Avia hihaona aminay" : "Venez nous rencontrer"}</div>
-          <h2 className="max-w-[680px] mt-3.5 font-serif text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.85] tracking-[-0.045em]">
+          <h2 className="max-w-[680px] mt-3.5 font-serif text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.93] tracking-[-0.03em]">
             {mg ? "Te hahafantatra ny tontolonay ve ianao ?" : "Envie de découvrir notre univers ?"}
           </h2>
           <p className="max-w-[430px] mt-5 text-white/70 text-sm leading-[1.6]">

@@ -35,10 +35,10 @@ export default function NewsCard({ article, small = false }) {
           {localized.category} · {localized.date}
         </div>
         <h3
-          className={`font-semibold leading-[0.9] ${
+          className={`font-semibold leading-[0.98] ${
             small
               ? "mt-2.5 font-serif text-[29px]"
-              : "max-w-[650px] mt-[14px] mb-2.5 font-serif text-[clamp(2.5rem,5vw,4.7rem)] leading-[0.86] tracking-[-0.035em]"
+              : "max-w-[650px] mt-[14px] mb-2.5 font-serif text-[clamp(2.5rem,5vw,4.7rem)] leading-[0.94] tracking-[-0.025em]"
           }`}
         >
           {localized.title}
