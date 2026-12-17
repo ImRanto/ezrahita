@@ -7,10 +7,11 @@ import SectionHeading from "../components/SectionHeading";
 import MemberCard from "../components/MemberCard";
 import EventCard from "../components/EventCard";
 import NewsCard from "../components/NewsCard";
+import VideoCard from "../components/VideoCard";
 import Cta from "../components/Cta";
 import Button from "../components/Button";
 import VoiceIcon from "../components/VoiceIcon";
-import { events, gallery, members, news, voices } from "../data";
+import { events, gallery, members, news, videos, voices } from "../data";
 import { localizeVoice, useI18n } from "../Langue";
 
 const valuesFr = [
@@ -34,11 +35,11 @@ function Hero() {
   const mg = locale === "mg";
   return (
     <section
-      className="relative isolate flex items-center min-h-[700px] md:min-h-[760px] pt-[135px] md:pt-[150px] pb-24 text-white bg-ink
+      className="relative isolate flex items-center min-h-[640px] md:min-h-[760px] pt-[124px] md:pt-[150px] pb-16 md:pb-24 text-white bg-ink
         before:content-[''] before:absolute before:-z-20 before:inset-0 before:bg-[linear-gradient(90deg,rgba(8,25,48,0.92)_0%,rgba(8,25,48,0.68)_44%,rgba(8,25,48,0.28)_100%),url('/images/hero2.jpg')] before:bg-cover before:bg-center
         after:content-[''] after:absolute after:-z-10 after:inset-0 after:pointer-events-none after:bg-[radial-gradient(circle_at_80%_30%,rgba(216,17,45,0.22),transparent_31%),linear-gradient(0deg,rgba(8,25,48,0.42),transparent_30%)]"
     >
-      <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid md:grid-cols-[minmax(0,1fr)_290px] md:items-end gap-10 md:gap-20">
+      <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid md:grid-cols-[minmax(0,1fr)_290px] md:items-end gap-8 md:gap-20">
         <Reveal className="max-w-[720px]">
           <div className="inline-flex gap-2.5 items-center mb-[26px] text-[#ffd8d6] text-[11px] font-bold tracking-[0.18em] before:content-[''] before:w-[30px] before:h-px before:bg-coral">
             {mg ? "FIDERANA · FINOANA · FIARAHAMONINA" : "LOUANGE · FOI · COMMUNAUTÉ"}
@@ -57,7 +58,7 @@ function Hero() {
               ? "Sal 104 : 33 - Hihira hoan'i Jehovah aho, raha mbola velon'aina koa; Hankalaza an'ANDRIAMANITRA aho, raha mbola miaina. "
               : "Psaume 104:33 — Je chanterai à l’Éternel tant que je vivrai ; je célébrerai mon Dieu tant que j’existerai."}
           </p>
-          <div className="flex flex-wrap gap-3 sm:flex-row sm:gap-3 grid-cols-1 sm:grid-cols-none">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
             <Button href="/about" variant="primary" className="w-full sm:w-auto">
               {mg ? "Fantaro ny antoko mpihira" : "Découvrir notre louange"} <ArrowRight size={16} />
             </Button>
@@ -67,7 +68,7 @@ function Hero() {
           </div>
         </Reveal>
 
-        <div className="hidden md:block self-end p-5 border border-white/[0.22] rounded-[18px] bg-white/10 backdrop-blur-md animate-float">
+        <div className="self-end p-4 md:p-5 border border-white/[0.22] rounded-[18px] bg-white/10 backdrop-blur-md md:animate-float">
           <p className="m-0 mb-[14px] text-white/68 text-xs leading-[1.6]">
             {mg
               ? "Avy any Antananarivo, manao ny Famerenan-kira tsirairay ho toerana fihaonana izahay."
@@ -97,7 +98,7 @@ export default function Home() {
       <main>
         <Hero />
         <StatStrip />
-        <section className="section relative isolate py-[78px] md:py-[116px]">
+        <section className="section relative isolate overflow-hidden py-[78px] md:py-[116px]">
           <img
             src="/images/Jesus/Salut%20.png"
             alt=""
@@ -129,7 +130,7 @@ export default function Home() {
                 src="/images/Jesus/Salut%20.png"
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute right-[-24px] -bottom-[11ch] z-0 w-[270px] h-[320px] object-contain object-right opacity-[0.38] md:hidden"
+                className="pointer-events-none absolute right-[-16px] bottom-0 z-0 w-[210px] h-[250px] object-contain object-right-bottom opacity-[0.16] md:hidden"
                 loading="lazy"
               />
               <div className="relative z-[1]">
@@ -281,12 +282,41 @@ export default function Home() {
         <section className="py-[78px] md:py-[116px] bg-mist">
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto">
             <SectionHeading
+              eyebrow={mg ? "Horonan-tsary" : "En vidéo"}
+              title={
+                <>
+                  {mg ? "Ny feonay" : "Nos voix"}
+                  <br />
+                  <span className="text-cobalt">{mg ? "mihetsika." : "en mouvement."}</span>
+                </>
+              }
+              text={mg ? "Hira, fampisehoana ary fahatsiarovana an-tsary zaraina amin'ny rehetra." : "Clips, concerts et moments de louange à revivre en vidéo."}
+              action={
+                <Link href="/videos" className="text-link">
+                  {mg ? "Ny horonan-tsary rehetra" : "Toutes les vidéos"} <ArrowRight size={15} />
+                </Link>
+              }
+            />
+            <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-5">
+              {videos[0] && <VideoCard video={videos[0]} />}
+              <div className="grid gap-5">
+                {videos.slice(1, 3).map((video) => (
+                  <VideoCard video={video} small key={video.id} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-[78px] md:py-[116px]">
+          <div className="w-[min(1180px,calc(100%-48px))] mx-auto">
+            <SectionHeading
               eyebrow={mg ? "Sary" : "En images"}
               title={
                 <>
                   {mg ? "Antoko mpihira," : "Un chœur,"}
                   <br />
-                  <span className="text-cobalt">{mg ? "sary tamin'ny fotoana." : "des instants."}</span>
+                  <span className="text-coral">{mg ? "sary tamin'ny fotoana." : "des instants."}</span>
                 </>
               }
               action={
@@ -295,14 +325,14 @@ export default function Home() {
                 </Link>
               }
             />
-            <div className="grid grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.8fr] grid-rows-3 lg:grid-rows-2 gap-3 h-[520px] lg:h-[432px]">
+            <div className="grid grid-cols-2 auto-rows-[170px] sm:auto-rows-[200px] lg:grid-cols-[1.35fr_0.8fr_0.8fr] lg:grid-rows-2 gap-3 lg:h-[432px]">
               {gallery.slice(0, 5).map((item, index) => (
                 <Link
                   href="/gallery"
                   key={item.id}
                   className={`group relative overflow-hidden rounded-[3px_18px_3px_18px] bg-ink block after:content-[''] after:absolute after:inset-0 after:bg-[linear-gradient(0deg,rgba(11,31,58,0.45),transparent_60%)] after:pointer-events-none ${
-                    index === 0 ? "row-span-2 col-span-2 lg:col-span-1" : ""
-                  } ${index === 3 ? "col-span-2 lg:col-span-1" : ""}`}
+                    index === 0 ? "col-span-2 lg:col-span-1 lg:row-span-2" : ""
+                  }`}
                 >
                   <img
                     src={item.image}
