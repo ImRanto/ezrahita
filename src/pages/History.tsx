@@ -76,7 +76,7 @@ export default function History() {
               />
               <img
                 src="/images/Album/Atelier/atelier-13.jpg"
-                alt={mg ? "Mpihira mandritra ny atrikasa" : "Des choristes pendant un atelier"}
+                alt={mg ? "Mpihira mandritra ny Atrik'asa" : "Des choristes pendant un atelier"}
                 className="absolute right-0 bottom-0 w-[48%] h-[220px] md:h-[270px] object-cover rounded-[3px_32px_3px_32px] border-[10px] border-white shadow-[0_18px_45px_rgba(2,49,103,0.16)] rotate-3"
               />
               <div className="absolute left-[8%] bottom-[42px] grid place-items-center w-[108px] h-[108px] rounded-full text-white bg-coral shadow-[0_15px_30px_rgba(216,17,45,0.23)]">

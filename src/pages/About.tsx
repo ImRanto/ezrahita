@@ -8,15 +8,15 @@ import { useI18n } from "../Langue";
 
 const method = [
   ["01", "Prier", "Commencer chaque rencontre devant Dieu pour lui confier nos voix, nos cœurs et nos répétitions."],
-  ["02", "Écouter", "S'accorder dans l'humilité et la bienveillance, attentifs à la Parole et à la voix du frère ou de la sœur."],
+  ["02", "Écouter", "Unie par la voix et la Solidarité , attentifs envers les frères et sœurs "],
   ["03", "Servir", "Mettre nos talents au service du culte à la FJKM Ambohimanandray Filadelfia et de l'édification de l'Église."],
   ["04", "Témoigner", "Annoncer la Bonne Nouvelle de Jésus-Christ par le chant, dans l'église comme auprès de tous."],
 ];
 
 const methodMg = [
   ["01", "Mivavaka", "Manomboka ny fihaonana tsirairay eo anatrehan'Andriamanitra mba hanolorana ny feo sy ny fo."],
-  ["02", "Mihaino", "Miray feo amim-panetren-tena, mihaino ny Tenin'Andriamanitra sy ny feon'ny rahalahy na anabavy."],
-  ["03", "Manompo", "Manolotra ny talenta ho fanompoana ny Fiangonana FJKM Ambohimanandray Filadelfia."],
+  ["02", "Mihaino", "Miray feo sy Miray hina, Mifampiaino ny Rahalahy sy ny Anabavy."],
+  ["03", "Manompo", "Manolotra ny talenta ho Fanompoana sy Fiderana an'Andriamanitra ao amin'ny Fiangonana FJKM Ambohimandray Filadelfia."],
   ["04", "Mijoro ho vavolombelona", "Manambara ny Filazantsaran'i Jesoa Kristy amin'ny alalan'ny hira fiderana."],
 ];
 
@@ -27,18 +27,18 @@ export default function About() {
     <Layout>
       <main>
         <PageHero
-          eyebrow={mg ? "Ny iraka ataonay" : "Notre ministère"}
+          eyebrow={mg ? "Ny iraka ataonay" : "Notre mission"}
           title={
             <>
-              {mg ? "Tantaran'ny" : "Une histoire de"}
+              {mg ? "Tantara feno" : "Une histoire comblée de"}
               <br />
-              <span className="text-[#ffb5b1]">{mg ? "fiderana sy finoana." : "louange et de foi."}</span>
+              <span className="text-[#ffb5b1]">{mg ? "Fiderana sy Fitiavana." : "Louange et d'Amour."}</span>
             </>
           }
           text={
             mg
-              ? "Hatramin'ny 1961, ao amin'ny FJKM Ambohimanandray Filadelfia, dia manandratra ny anaran'i Kristy amin'ny alalan'ny hira i Ezrahita."
-              : "Depuis 1961, au sein de la FJKM Ambohimanandray Filadelfia, Ezrahita met le chant et la musique au service de l'Évangile."
+              ? "Hatramin'ny 1961, ao amin'ny Fiangonana FJKM Ambohimanandray Filadelfia, dia manandratra ny anaran'ny Kristy amin'ny alalan'ny hira ny Antoko Mpihira Ezrahita."
+              : "Depuis 1961, au sein de l'eglise FJKM Ambohimanandray Filadelfia, la chorale Ezrahita met le chant et la musique au service du Christ."
           }
         />
 
@@ -47,7 +47,7 @@ export default function About() {
             <div className="relative min-h-[410px] lg:min-h-[520px]">
               <img
                 src="/images/hero.jpg"
-                alt={mg ? "Antoko mpihira eo am-piderana" : "La chorale en temps de louange"}
+                alt={mg ? "Antoko mpihira eo am-piderana" : "La chorale en plein concert"}
                 className="w-[86%] h-[410px] lg:h-[520px] object-cover rounded-[3px_42px_3px_42px] saturate-[0.86]"
               />
               <div className="absolute right-0 bottom-12 grid place-items-center w-[130px] h-[130px] rounded-full text-white bg-coral text-center shadow-[0_15px_30px_rgba(216,17,45,0.23)]">
@@ -64,14 +64,14 @@ export default function About() {
             <div>
               <div className="eyebrow">{mg ? "Ny antsonay" : "Notre vocation"}</div>
               <h2 className="font-serif text-[clamp(2.6rem,5vw,4.6rem)] leading-[0.94] tracking-[-0.03em] font-semibold mt-4">
-                {mg ? "Feo iray hanome voninahitra " : "Chanter d'un même cœur pour "}
+                {mg ? "Feo efatra mitambatra ho iray no hidera " : "Quatres voix unie pour "}
                 <em className="not-italic text-coral">{mg ? "an'Andriamanitra." : "glorifier Dieu."}</em>
               </h2>
               <div className="w-[68px] h-1 my-[30px] bg-gradient-to-r from-cobalt to-coral" />
               <p className="max-w-[500px] text-muted text-[15px] leading-[1.8]">
                 {mg
-                  ? "Teraka tao amin'ny Fiangonana FJKM Ambohimanandray Filadelfia i Ezrahita mba hanangona mpihira sy mpitendry manana fo vonona hidera an'Andriamanitra sy hanambara ny fitiavan'i Jesoa Kristy."
-                  : "Née au cœur de la FJKM Ambohimanandray Filadelfia à Antananarivo, Ezrahita rassemble des choristes et musiciens unis par le désir de louer Dieu et de proclamer la grâce de Jésus-Christ."}
+                  ? "Teraka tao amin'ny Fiangonana FJKM Ambohimanandray Filadelfia, ny Antoko Mihira Ezrahita dia manambatra ireo Mpihira sy Mpitendry manana fo mavitrika hidera an'Andriamanitra sy hanambara ny fitiavany."
+                  : "Née au cœur de la FJKM Ambohimanandray Filadelfia à Antananarivo, la Chorale Ezrahita rassemble des choristes et musiciens dont le cœur est entièrement voué à la louange de Dieu et au désir de proclamer Sa grâce"}
               </p>
               <p className="max-w-[500px] text-muted text-[15px] leading-[1.8] mt-4">
                 {mg
@@ -94,8 +94,8 @@ export default function About() {
               </div>
               <blockquote className="mt-4 font-serif text-[clamp(1.5rem,3vw,2.35rem)] leading-[1.25] font-medium text-white/95">
                 {mg
-                  ? "« Aoka ny tenin'i Kristy hitoetra betsaka ao aminareo amin'ny fahendrena rehetra, ka mifampianara sy mifananara amin'ny salamo sy ny fihirana ary ny tonon-kiram-panahy, dia mihira amin'ny fahasoavana ao am-ponareo ho an'Andriamanitra. »"
-                  : "« Que la parole de Christ habite parmi vous abondamment ; instruisez-vous et exhortez-vous les uns les autres en toute sagesse, par des psaumes, par des hymnes, par des cantiques spirituels, chantant à Dieu dans vos cœurs sous l’inspiration de la grâce. »"}
+                  ? "« Aoka ny tenin'i Kristy hitoetra betsaka ao aminareo amin'ny fahendrena rehetra, ka mifampianara sy mifananara amin'ny salamo sy ny fihirana ary ny tonon-kiram-panahy, dia mihira amin'ny fahasoavany ao am-ponareo ho an'Andriamanitra. »"
+                  : "« Que la parole du Christ vie abondamment en vous; instruisez-vous et exhortez-vous les uns les autres en toute sagesse, par des psaumes, par des hymnes, par des cantiques spirituels, chantant à Dieu dans vos cœurs sous l’inspiration de Sa grâce. »"}
               </blockquote>
             </div>
           </div>
