@@ -6,7 +6,7 @@ import { Link } from "wouter";
 export default function Brand({ className = "" }) {
   return (
     <Link
-      href="/"
+      href="/home"
       aria-label="Ezrahita, accueil"
       className={`inline-flex items-center gap-[12px] text-[18px] font-bold tracking-[-0.02em] whitespace-nowrap ${className}`}
     >

@@ -16,7 +16,7 @@ export default function MemberDashboard() {
           <span className="text-cobalt">{mg ? "ry mpihira." : "choriste."}</span>
         </h1>
         <p className="text-muted">{mg ? "Vonona ho an'ny dingana manaraka ny toeranao ho mpikambana." : "Votre espace membre est prêt pour la prochaine étape."}</p>
-        <Button href="/" variant="primary" className="mt-4">
+        <Button href="/home" variant="primary" className="mt-4">
           {mg ? "Hiverina amin'ny tranonkala" : "Retour au site public"} <ArrowRight size={15} />
         </Button>
       </div>

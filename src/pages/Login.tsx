@@ -40,7 +40,7 @@ export default function Login() {
             {submitted ? (mg ? "Miditra..." : "Connexion...") : (mg ? "Miditra" : "Se connecter")} <ArrowRight size={15} />
           </Button>
         </form>
-        <BackLink href="/" className="mt-[25px]">
+        <BackLink href="/home" className="mt-[25px]">
           {mg ? "Hiverina amin'ny tranonkala" : "Retour au site public"}
         </BackLink>
       </div>

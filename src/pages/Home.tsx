@@ -108,21 +108,19 @@ export default function Home() {
           />
           <div className="relative z-[1] w-[min(1180px,calc(100%-48px))] min-[1800px]:w-[min(1450px,calc(100%-48px))] mx-auto grid lg:grid-cols-[0.92fr_1.08fr] min-[1800px]:grid-cols-[minmax(0,0.95fr)_minmax(0,1.1fr)_minmax(0,0.75fr)] items-center gap-[50px] lg:gap-[90px] min-[1800px]:translate-x-[96px]">
             <Reveal className="relative min-h-[410px] lg:min-h-[520px] after:content-[''] after:absolute after:-right-[18px] after:-bottom-[18px] after:w-[55%] after:h-[55%] after:border after:border-coral after:rounded-[0_0_30px_0] after:-z-10">
-              <img
-                src="/images/hero.jpg"
-                alt="Chorale en concert"
-                loading="lazy"
-                className="w-[86%] h-[410px] lg:h-[520px] object-cover rounded-[3px_42px_3px_42px] saturate-[0.86]"
-              />
-              <div className="absolute right-0 bottom-12 grid place-items-center w-[130px] h-[130px] rounded-full text-white bg-coral text-center shadow-[0_15px_30px_rgba(216,17,45,0.23)]">
-                <div>
-                  <Sparkles size={20} className="mx-auto mb-1" />
-                  <span className="font-serif text-[22px] leading-[0.9] block">
-                    {mg ? "65 taona" : "65 ans"}
-                    <br />
-                    {mg ? "niderana" : "de louange"}
+              <div className="w-[86%] overflow-hidden rounded-[25px] border border-line bg-white shadow-[0_16px_35px_rgba(11,31,58,0.12)]">
+                <div className="flex min-h-[72px] items-center justify-center gap-3 bg-coral px-5 text-center text-white">
+                  <Sparkles size={20} />
+                  <span className="font-serif text-[22px] leading-[0.9]">
+                    {mg ? "65 taona niderana" : "65 ans de louange"}
                   </span>
                 </div>
+                <img
+                  src="/ame-logo.png"
+                  alt="Logo Ezrahita"
+                  loading="lazy"
+                  className="w-full h-[340px] lg:h-[430px] object-contain bg-white p-6"
+                />
               </div>
             </Reveal>
             <Reveal className="relative isolate">

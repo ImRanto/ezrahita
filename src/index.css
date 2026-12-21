@@ -40,6 +40,19 @@
   .language-transition-in {
     animation: language-fade-in 260ms ease-out both;
   }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 700ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 700ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .scroll-reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes language-fade-out {

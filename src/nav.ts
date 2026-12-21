@@ -7,7 +7,7 @@
  * `flatNavItems` liste tous les liens à plat, utilisée par le menu mobile.
  */
 export const navItems = [
-  ["Accueil", "/"],
+  ["Accueil", "/home"],
   {
     label: "Le chœur",
     items: [
@@ -53,7 +53,7 @@ export const flatNavItems = navItems.flatMap((item) =>
 );
 
 export const footerNavItems = [
-  ["Accueil", "/"],
+  ["Accueil", "/home"],
   ["Notre chorale", "/about"],
   ["Histoire", "/history"],
   ["Membres", "/members"],

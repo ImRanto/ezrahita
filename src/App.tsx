@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Route, Switch, useLocation } from "wouter";
+import Opening from "./pages/Opening";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Members from "./pages/Members";
@@ -55,12 +56,48 @@ function PageViewTracker() {
   return null;
 }
 
+function ScrollReveal() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll("main section"));
+    if (!sections.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      sections.forEach((section) => section.classList.add("scroll-reveal-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("scroll-reveal-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    sections.forEach((section) => {
+      section.classList.add("scroll-reveal");
+      observer.observe(section);
+    });
+
+    return () => observer.disconnect();
+  }, [location]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <>
       <PageViewTracker />
+      <ScrollReveal />
       <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={Opening} />
+      <Route path="/home" component={Home} />
       <Route path="/about" component={About} />
       <Route path="/members" component={Members} />
       <Route path="/members/:id" component={MemberDetail} />
