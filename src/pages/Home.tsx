@@ -18,16 +18,16 @@ const valuesFr = [
   [Music, "Louange", "Mettre nos voix au service de Dieu et conduire les cœurs vers sa présence."],
   [Sparkles, "Foi", "Grandir dans la Parole, la prière et la confiance en Jésus-Christ."],
   [Users, "Fraternité", "Accueillir chaque personne comme un frère ou une sœur dans la famille de Dieu."],
-  [Heart, "Service", "Servir l’Église avec humilité, fidélité et joie, sur scène comme dans la vie."],
+  [Heart, "Service", "Louer Dieu avec humilité, fidélité et joie, sur scène comme dans la vie."],
   [Award, "Excellence", "Répéter avec sérieux pour offrir une louange sincère et généreuse."],
 ] as const;
 
 const valuesMg = [
-  [Music, "Fiderana", "Apetrakay amin’ny fanompoana an’Andriamanitra ny feonay."],
-  [Sparkles, "Finoana", "Mitombo amin’ny Tenin’Andriamanitra sy amin’ny vavaka izahay."],
-  [Users, "Firahalahiana", "Mandray ny tsirairay ho mpiray tampo ao amin’ny fianakavian’Andriamanitra."],
-  [Heart, "Fanompoana", "Manompo ny Fiangonana amim-panetren-tena sy amim-pifaliana."],
-  [Award, "Fahatsarana", "Manao ny tsara indrindra mba hanolorana fiderana marina."],
+  [Music, "Fiderana", "Atolotray ho fanompoana an’Andriamanitra ny feonay"],
+  [Sparkles, "Finoana", "Miaina ny Tenin’Andriamanitra sy amin’ny Vavaka izahay"],
+  [Users, "Firalahiana", "Mandray ny tsirairay ho mpiray tampo ao amin’ny fianakavian’Andriamanitra"],
+  [Heart, "Fanompoana", "Manompo sy Midera amim-panetren-tena sy amim-pifaliana"],
+  [Award, "Fahatsarana", "Manao ny tsara indrindra mba hanolorana fiderana marina"],
 ] as const;
 
 function Hero() {
@@ -42,28 +42,28 @@ function Hero() {
       <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid md:grid-cols-[minmax(0,1fr)_290px] md:items-end gap-8 md:gap-20">
         <Reveal className="max-w-[720px]">
           <div className="inline-flex gap-2.5 items-center mb-[26px] text-[#ffd8d6] text-[11px] font-bold tracking-[0.18em] before:content-[''] before:w-[30px] before:h-px before:bg-coral">
-            {mg ? "FIDERANA · FINOANA · FIARAHAMONINA" : "LOUANGE · FOI · COMMUNAUTÉ"}
+            {mg ? "FIDERANA - FITIAVANA - FIARAHAMONINA" : "LOUANGE - AMOUR - COMMUNAUTÉ"}
           </div>
           <h1 className="font-serif text-[clamp(3.6rem,14vw,9.4rem)] font-semibold tracking-[-0.03em] leading-[0.94] md:leading-[0.92] m-0">
-            {mg ? "Fiderana" : "Chanter"}
+            {mg ? "Hidera" : "Glorifier"}
             <br />
             <em className="not-italic text-[#ffb5b1]">
-              {mg ? "ho an'":"pour "}
+              {mg ? "an'":"le"}
               </em>
             <br />
-            {mg ? "Andriamanitra": "Dieu" }
+            {mg ? "Andriamanitra": "Seigneur" }
           </h1>
           <p className="max-w-[480px] my-[30px] md:my-[34px] text-white/72 text-sm md:text-base leading-[1.7]">
             {mg
-              ? "Sal 104 : 33 - Hihira hoan'i Jehovah aho, raha mbola velon'aina koa; Hankalaza an'ANDRIAMANITRA aho, raha mbola miaina. "
+              ? "Sal 104 : 33 - Hihira ho an'i Jehovah aho, raha mbola velon'aina koa; Hankalaza an'ANDRIAMANITRA aho, raha mbola miaina. "
               : "Psaume 104:33 — Je chanterai à l’Éternel tant que je vivrai ; je célébrerai mon Dieu tant que j’existerai."}
           </p>
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
             <Button href="/about" variant="primary" className="w-full sm:w-auto">
-              {mg ? "Fantaro ny antoko mpihira" : "Découvrir notre louange"} <ArrowRight size={16} />
+              {mg ? "Fantaro ny antoko mpihira" : "Découvrez notre chorale"} <ArrowRight size={16} />
             </Button>
             <Button href="/events" variant="light" className="w-full sm:w-auto">
-              {mg ? "Hijery ny fandaharam-potoana" : "Voir nos rendez-vous"}
+              {mg ? "Hijery ireo fandaharam-potoana" : "Voir les programmes"}
             </Button>
           </div>
         </Reveal>
@@ -78,13 +78,13 @@ function Hero() {
             {mg ? "120 feo" : "120 voix"}
           </strong>
             <small className="block mt-2 text-[#ffb5b1] text-[10px] tracking-[0.12em] uppercase">
-            {mg ? "ho voninahitr'Andriamanitra" : "pour glorifier Dieu"}
+            {mg ? "ho voninahitr'Andriamanitra" : "Pour la gloire de Dieu"}
           </small>
         </div>
       </div>
 
       <div className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 items-center gap-2.5 text-white/55 text-[10px] tracking-[0.16em] uppercase after:content-[''] after:w-[50px] after:h-px after:bg-white/35">
-        {mg ? "Midina mba hahafantatra" : "Défiler pour découvrir"}
+        {mg ? "Hanohy mba hahalala be kokoa" : "Défiler pour découvrir"}
       </div>
     </section>
   );
@@ -108,21 +108,19 @@ export default function Home() {
           />
           <div className="relative z-[1] w-[min(1180px,calc(100%-48px))] min-[1800px]:w-[min(1450px,calc(100%-48px))] mx-auto grid lg:grid-cols-[0.92fr_1.08fr] min-[1800px]:grid-cols-[minmax(0,0.95fr)_minmax(0,1.1fr)_minmax(0,0.75fr)] items-center gap-[50px] lg:gap-[90px] min-[1800px]:translate-x-[96px]">
             <Reveal className="relative min-h-[410px] lg:min-h-[520px] after:content-[''] after:absolute after:-right-[18px] after:-bottom-[18px] after:w-[55%] after:h-[55%] after:border after:border-coral after:rounded-[0_0_30px_0] after:-z-10">
-              <img
-                src="/images/hero.jpg"
-                alt="Chorale en concert"
-                loading="lazy"
-                className="w-[86%] h-[410px] lg:h-[520px] object-cover rounded-[3px_42px_3px_42px] saturate-[0.86]"
-              />
-              <div className="absolute right-0 bottom-12 grid place-items-center w-[130px] h-[130px] rounded-full text-white bg-coral text-center shadow-[0_15px_30px_rgba(216,17,45,0.23)]">
-                <div>
-                  <Sparkles size={20} className="mx-auto mb-1" />
-                  <span className="font-serif text-[22px] leading-[0.9] block">
-                    {mg ? "65 taona" : "65 ans"}
-                    <br />
-                    {mg ? "niderana" : "de louange"}
+              <div className="w-[86%] overflow-hidden rounded-[25px] border border-line bg-white shadow-[0_16px_35px_rgba(11,31,58,0.12)]">
+                <div className="flex min-h-[72px] items-center justify-center gap-3 bg-coral px-5 text-center text-white">
+                  <Sparkles size={20} />
+                  <span className="font-serif text-[22px] leading-[0.9]">
+                    {mg ? "65 taona niderana" : "65 ans de louange"}
                   </span>
                 </div>
+                <img
+                  src="/ame-logo.png"
+                  alt="Logo Ezrahita"
+                  loading="lazy"
+                  className="w-full h-[340px] lg:h-[430px] object-contain bg-white p-6"
+                />
               </div>
             </Reveal>
             <Reveal className="relative isolate">
@@ -136,20 +134,19 @@ export default function Home() {
               <div className="relative z-[1]">
                 <div className="eyebrow">{mg ? "Ny iraka ataonay" : "Notre ministère musical"}</div>
                 <h2 className="font-serif text-[clamp(2.6rem,5vw,4.6rem)] leading-[0.9] tracking-[-0.035em] font-semibold mt-4">
-                  {mg ? "Feo iray " : "Des voix "}
-                  <em className="not-italic text-coral">{mg ? "ho an'Andriamanitra" : "pour Dieu"}</em>
-                  {mg ? "." : "."}
+                  {mg ? "Feo efatra mitambatra ho fiderana iray " : "Quatres differentes voix unient pour Glorifier "}
+                  <em className="not-italic text-coral">{mg ? "ho an' Andriamanitra" : "Dieu"}</em>
                 </h2>
                 <div className="w-[68px] h-1 my-[30px] bg-gradient-to-r from-cobalt to-coral" />
                 <p className="max-w-[500px] text-muted text-[15px] leading-[1.8]">
                   {mg
-                    ? "Ezrahita dia antoko mpihira ara-pilazantsara manompo an'Andriamanitra amin'ny alalan'ny hira. Miaraka izahay hivavaka, hianatra ary hanambara ny fitiavan'i Kristy."
+                    ? "Ezrahita dia antoko mpihira ara-pilazantsara manompo an'Andriamanitra amin'ny alalan'ny hira. Miombona izahay mba hivavaka, hianatra ary hanambara ny fitiavan'i Kristy."
                     : "Ezrahita est une chorale évangélique qui met la musique au service de la foi. Nous nous retrouvons pour prier, apprendre, écouter et annoncer l’amour de Dieu par le chant."}
                 </p>
                 <p className="max-w-[500px] text-muted text-[15px] leading-[1.8] mt-4">
                   {mg
-                    ? "Eto Antananarivo, samy manan-danja ny feo rehetra : iray fo izahay hanome voninahitra an'Andriamanitra sy hampahery ny Fiangonana."
-                    : "À Antananarivo, chaque voix compte : ensemble, nous voulons glorifier Dieu et encourager son Église."}
+                    ? "Eto Antananarivo, samy manana ny lanjany ny feo rehetra : iray fo izahay manome voninahitra an'Andriamanitra"
+                    : "À Antananarivo, chaque voix compte : ensemble, nous voulons glorifier Dieu"}
                 </p>
                 <Link href="/about" className="text-link mt-6 inline-flex">
                   {mg ? "Ny Tantaranay" : "Notre histoire"} <ArrowRight size={15} />
@@ -236,7 +233,7 @@ export default function Home() {
                   <span className="text-cobalt">{mg ? "fihaonana ho avy." : "rendez-vous."}</span>
                 </>
               }
-              text={mg ? "Fampisehoana, atrikasa ary fihaonana : velona koa ny mozika ivelan'ny Famerenan-kira." : "Concerts, ateliers et rencontres : la musique se vit aussi en dehors des répétitions."}
+              text={mg ? "Fampisehoana, Atrik'asa ary fihaonana : velona koa ny mozika ivelan'ny Famerenan-kira." : "Concerts, ateliers et rencontres : la musique se vit aussi en dehors des répétitions."}
               action={
                 <Link href="/events" className="text-link">
                   {mg ? "Ny fandaharam-potoana rehetra" : "Tout l'agenda"} <ArrowRight size={15} />
@@ -356,7 +353,7 @@ export default function Home() {
               <h2 className="max-w-[300px] mt-[18px] font-serif text-[clamp(2.6rem,5vw,5rem)] leading-[0.94] tracking-[-0.03em] font-semibold">
                 {mg ? "Mihoatra ny antoko mpihira." : "Plus qu'une chorale."}
                 <br />
-                <span className="text-[#ffb5b1]">{mg ? "Fianakaviana ao amin’i Kristy." : "Une famille en Christ."}</span>
+                <span className="text-[#ffb5b1]">{mg ? "Fianakaviana ao amin'ny Kristy." : "Une famille en Christ."}</span>
               </h2>
             </div>
             {(mg ? valuesMg : valuesFr).map(([Icon, title, text]) => (

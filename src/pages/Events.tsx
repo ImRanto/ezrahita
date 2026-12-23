@@ -9,10 +9,10 @@ import { useI18n } from "../Langue";
 export default function Events() {
   const { locale } = useI18n();
   const mg = locale === "mg";
-  const options = mg ? ["Rehetra", "Fampisehoana", "Atrikasa", "Fankalazana", "Fitsangatsanganana"] : ["Tous", "Concert", "Atelier", "Célébration", "Sortie"];
+  const options = mg ? ["Rehetra", "Fampisehoana", "Atrik'asa", "Fankalazana", "Fitsangatsanganana"] : ["Tous", "Concert", "Atelier", "Célébration", "Sortie"];
   const [filter, setFilter] = useState(mg ? "Rehetra" : "Tous");
   const keyMap: Record<string, string> = {
-    Rehetra: "Tous", Fampisehoana: "Concert", Atrikasa: "Atelier", Fankalazana: "Célébration", Fitsangatsanganana: "Sortie",
+    Rehetra: "Tous", Fampisehoana: "Concert", "Atrik'asa": "Atelier", Fankalazana: "Célébration", Fitsangatsanganana: "Sortie",
   };
   const actualFilter = mg ? (keyMap[filter] ?? "Tous") : filter;
   const filtered = actualFilter === "Tous" ? events : events.filter((event) => event.type === actualFilter);
@@ -29,7 +29,7 @@ export default function Events() {
               <span className="text-[#ffb5b1]">{mg ? "ipetrahana iombonana." : "à vivre ensemble."}</span>
             </>
           }
-          text={mg ? "Fampisehoana, atrikasa, fitsangatsanganana: hitanao ny fihaonana rehetra ho Ezrahita." : "Concerts, ateliers, sorties : retrouvez tous les rendez-vous d'Ezrahita."}
+          text={mg ? "Fampisehoana, Atrik'asa, fitsangatsanganana: hitanao ny fihaonana rehetra ho Ezrahita." : "Concerts, ateliers, sorties : retrouvez tous les rendez-vous d'Ezrahita."}
         />
         <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
           <div className="w-[min(1180px,calc(100%-48px))] mx-auto">

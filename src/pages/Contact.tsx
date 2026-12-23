@@ -15,29 +15,29 @@ export default function Contact() {
 
   const subjectLabels: Record<string, string> = mg
     ? {
-        rejoindre: "Hiditra amin'ny fanompoana fiderana",
-        invitation: "Hanasa an'i Ezrahita amin'ny fotoam-pivavahana",
+        rejoindre: "Hiara hanompo sy Hidera",
+        invitation: "Hanasa ny Antoko Mpihira Ezrahita hamonjy fotoam-bavaka",
         priere: "Fangataham-bavaka / fampaherezana",
         autre: "Hafatra hafa",
       }
     : {
-        rejoindre: "Rejoindre le ministère de louange",
+        rejoindre: "Nous Rejoindre pour Glorifier et Louer notre DIEU",
         invitation: "Inviter Ezrahita à un culte",
-        priere: "Intention de prière / encouragement",
+        priere: "Demande de Priere / Encouragement",
         autre: "Autre message",
       };
 
   const contactItems = [
     {
       icon: MapPin,
-      title: mg ? "Toerana" : "Nous trouver",
+      title: mg ? "Ny misy anay" : "Nous trouver",
       detail: `${venue.name}, ${venue.city}`,
       href: venue.mapUrl,
       titleAttr: mg ? "Hijery ao amin'ny Google Maps" : "Voir sur Google Maps",
     },
     {
       icon: Church,
-      title: mg ? "Fotoam-pivavahana (Alahady)" : "Cultes du dimanche",
+      title: mg ? "Fotoam-pivavahana isak'Alahady " : "Cultes du dimanche",
       detail: mg ? "6h30 – 9h00 sy 10h00 – 12h00" : "6h30 – 9h00 et 10h00 – 12h00",
     },
     {
@@ -49,7 +49,7 @@ export default function Contact() {
     },
     {
       icon: MessageCircle,
-      title: mg ? "Hanoratra" : "Nous écrire",
+      title: mg ? "Handefa hafatra" : "Nous écrire",
       detail: contactEmail,
       href: `mailto:${contactEmail}`,
     },
@@ -66,7 +66,7 @@ export default function Contact() {
     const subjectText = subjectLabels[subjectKey] ?? subjectLabels.autre;
 
     const mailBody = [
-      `${mg ? "Anarana" : "Nom"} : ${name}`,
+      `${mg ? "Anarana Feno" : "Nom"} : ${name}`,
       `Email : ${email}`,
       "",
       message,
@@ -91,21 +91,28 @@ export default function Contact() {
             <>
               {mg ? "Fanontaniana," : "Une question,"}
               <br />
-              <span className="text-[#ffb5b1]">{mg ? "vavaka, hafatra." : "une prière, un mot."}</span>
+              <span className="text-[#ffb5b1]">{mg ? "Vavaka, Hafatra." : "Une prière, Un mot."}</span>
             </>
           }
           text={
             mg
-              ? "Te hanompo miaraka aminay, hanasa an'i Ezrahita amin'ny fotoam-pivavahana na hizara fangataham-bavaka ? Faly izahay mamaky ny hafatrao."
-              : "Rejoindre notre ministère de louange, inviter Ezrahita à un culte ou partager une intention de prière : nous serons heureux de vous lire."
+              ? "Te hanompo miaraka aminay, hanasa ny Antoko Mpihira Ezrahita amin'ny fotoam-pivavahana na hizara fangataham-bavaka ? Faly izahay Handray ny hafatrao"
+              : "Rejoindre notre Chorale, inviter Ezrahita à un culte ou partager une intention de prière : nous serons heureux de recevoir votre message"
           }
           illustration="/images/Jesus/Invitation%20.png"
-          illustrationAlt={mg ? "Sary manasa hiara-hiasa amin'i Ezrahita" : "Illustration invitant à rejoindre Ezrahita"}
+          illustrationAlt={mg ? "Miantso anao ny Tompo" : "Le Seigneur Vous Appelle"}
           illustrationBackground
           illustrationBackgroundClassName="lg:hidden"
         />
-        <section className="py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
-          <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid lg:grid-cols-[0.75fr_1.55fr] items-start gap-10 lg:gap-20">
+        <section className="relative isolate overflow-hidden py-[55px] md:py-[76px] pb-[85px] md:pb-[120px]">
+          <img
+            src="/images/Jesus/Invitation%20.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 top-[50px] z-0 hidden w-[60vw] h-[55vw] max-w-[850px] max-h-[700px] object-contain object-right opacity-[0.6] md:block"
+            loading="lazy"
+          />
+          <div className="relative z-10 w-[min(1180px,calc(100%-48px))] mx-auto grid lg:grid-cols-[0.75fr_1.55fr] items-start gap-10 lg:gap-20">
             <div>
               <div className="eyebrow">{mg ? "Mifandraisa aminay" : "Nous contacter"}</div>
               <h2 className="mt-[18px] mb-[25px] font-serif text-[clamp(2.6rem,5vw,5.3rem)] leading-[0.93] tracking-[-0.03em] font-semibold">
@@ -113,8 +120,8 @@ export default function Contact() {
               </h2>
               <p className="max-w-[370px] text-muted text-[14px] leading-[1.75]">
                 {mg
-                  ? "Ny fiderana no mampihaona antsika eo anatrehan'Andriamanitra sy amin'ny firahalahiana. Manorata aminay, hamaly anao amim-pitiavana izahay."
-                  : "La louange nous rassemble devant Dieu et dans la communion fraternelle. Écrivez-nous, nous vous répondrons avec joie."}
+                  ? "Ny fiderana no mampihombona antsika eo anatrehan'Andriamanitra sy amin'ny firahalahiana. Mamelà hafatra aminay, ho Valinay amim-pitiavana Izany."
+                  : "La louange nous rassemble devant Dieu et dans la Fratérnité. Écrivez-nous, nous vous répondrons avec joie."}
               </p>
               <div className="grid gap-[19px] mt-[35px]">
                 {contactItems.map(({ icon: Icon, title, detail, href, titleAttr }) => (
@@ -142,10 +149,10 @@ export default function Contact() {
                 ))}
               </div>
             </div>
-            <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(150px,0.52fr)] items-stretch gap-6">
+            <div className="relative isolate">
               <form
                 onSubmit={submit}
-                className="p-[22px] sm:p-[33px] border border-line rounded-[22px] bg-white shadow-[0_17px_50px_rgba(11,31,58,0.07)]"
+                className="relative z-10 w-full lg:w-[68%] p-[22px] sm:p-[33px] border border-line rounded-[22px] bg-white/95 backdrop-blur-sm shadow-[0_17px_50px_rgba(11,31,58,0.07)]"
               >
                 <div className="grid sm:grid-cols-2 gap-4">
                   <FormField label={mg ? "Anarana" : "Nom"} id="name" required placeholder={mg ? "Ny anaranao" : "Votre nom"} />
@@ -168,12 +175,6 @@ export default function Contact() {
                   {mg ? "Handefa hafatra" : "Envoyer le message"} <Send size={15} />
                 </Button>
               </form>
-              <img
-                src="/images/Jesus/Invitation%20.png"
-                alt={mg ? "Sary manasa hiara-hiasa amin'i Ezrahita" : "Illustration invitant à rejoindre Ezrahita"}
-                className="hidden h-full w-full object-contain object-bottom lg:block"
-                loading="lazy"
-              />
             </div>
           </div>
         </section>

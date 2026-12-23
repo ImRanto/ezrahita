@@ -223,12 +223,12 @@ export function localizeMember(locale: Locale, member: any) {
     "2": "Arisoa dia iray amin'ireo mpikambana vaovao ao amin'ny feo voalohany.",
     "3": "Iray amin'ireo singa tena ilaina sy mpitendry ao amin'ny vondrona.",
     "4": "Rinoh dia anisan'ny vondrona hatramin'ny taona maro ary mitondra ny fomba mampiavaka azy.",
-    "5": "Rinah dia mpikambana mavitrika, mpitantana hira, feo voalohany, mpitarika antoko ary mpihira tokana.",
+    "5": "Rinah dia mpikambana mavitrika, mpitantana hira, feo voalohany, mpitarika antoko sy Mpampianatra hira ihany koa",
     "6": "Iray amin'ireo tompon'andraikitra amin'ny hira ary mpitarika antoko TAME.",
     "7": "Anisan'ny mpikambana tranainy indrindra ankehitriny ao amin'ny vondrona.",
     "8": "Ray ho an'ny tanora, mipetraka ao amin'ny toerana tenor izy.",
-    "9": "Tsiky, araka ny anarany, dia mpihomehy ao amin'ny vondrona nefa mpitondra tenor ary mpihira tokana.",
-    "10": "Feo voalohany feno angovo, vonona handray anjara ary mpihira tokana.",
+    "9": "Tsiky, araka ny anarany, dia mpampihomehy ao amin'ny vondrona nefa mpitondra tenor ihany koa",
+    "10": "Feo voalohany feno angovo, vonona handray anjara hatrany",
     "11": "Tenora tanora mavitrika.",
     "12": "Iray amin'ny mpikambana mavitrika indrindra ao amin'ny feo faharoa.",
     "13": "Mpikambana ao amin'ny feo beso.",
@@ -245,7 +245,7 @@ export function localizeEvent(locale: Locale, event: any) {
   if (locale === "fr") return event;
   const types: Record<string, string> = {
     Concert: "Fampisehoana",
-    Atelier: "Atrikasa",
+    Atelier: "Atrik",
     "Célébration": "Fankalazana",
     Sortie: "Fitsangatsanganana",
   };
@@ -262,7 +262,7 @@ export function localizeEvent(locale: Locale, event: any) {
     "9": "Fampisehoana ny andron'ny Paska",
   };
   const descriptions: Record<string, string> = {
-    "10": "Andao hihaona amin'ny 29 Novambra 2026, tahaka ny isan-taona, ho an'ny fankalazana ny faha-65 taonantsika. Tonga maro!",
+    "10": "Andao hihaona amin'ny 29 Novambra 2026, tahaka ny isan-taona, ho an'ny fankalazana ny faha-65 taonantsika. Tongava maro!",
     "1": "Ny fampisehoana lehibe isan-taona mampiray ny repertory rehetra natsotsika tamin'ity taona ity.",
     "2": "Tolona misokatra ho an'ny rehetra hahafantarana ny tsiambaratelon'ny fifandraisana maharitra.",
     "3": "Fiambenana iombonana miaraka amin'ny sakafo miavaka.",
@@ -326,7 +326,7 @@ export function localizeNews(locale: Locale, article: any) {
     "3": "Fifampiarahana amin'ireo Maintimolaly",
     "4": "Ao ambadiky ny famerenana farany",
     "5": "Tantaran'ny fampisehoana fahavaratra",
-    "6": "Atrikasa feo nandritra ny herinandro",
+    "6": "Atrik'asa feo nandritra ny herinandro",
     "7": "Ezrahita sy ny namany",
     "8": "Ora vaovao amin'ny Famerenan-kira",
     "9": "Niverina ny mpitarika antoko Hery",
@@ -337,7 +337,7 @@ export function localizeNews(locale: Locale, article: any) {
     "3": "Fifampiarahana, fihomehezana ary famerenana ny fanazaran-tena ho an'ny mpihira taloha.",
     "4": "Tolakandro mahazatra, feno fanazaran-peo, fihomehezana ary fandrafetana ny endrika feo.",
     "5": "Feno mpijery ny fampisehoana isan-taona: misaotra ireo rehetra nirotsaka.",
-    "6": "Fiverenana amin'ny atrikasa mafy momba ny Fofon'aina sy ny fandrindrana ny feo.",
+    "6": "Fiverenana amin'ny Atrik'asa mafy momba ny Fofon'aina sy ny fandrindrana ny feo.",
     "7": "Ny vondrona sy ireo tanora mifaly mba ho iray sy haneho ny fifankatiavana.",
     "8": "Alarobia alina no fotoana fanazaran-tena vaovao mba hanamora ny fidiran'ny rehetra.",
     "9": "Hery niverina tamin'ny fanohizana ny asany nandritra ny roa ambin'ny folo taona tao Ezrahita.",
@@ -372,14 +372,17 @@ export function localizeVideo(locale: Locale, video: any) {
     ...video,
     category: "Hira",
     period: periods[video.period] ?? video.period,
-    description: "Hira an-tsary iray avy amin'ny Ezrahita.",
+    description:
+      video.group === "TAME"
+        ? " Hira an-tsary avy amin'ny Taninketsan'ny Antoko Mpihira Ezrahita"
+        : "Hira an-tsary iray avy amin'ny Ezrahita.",
   };
 }
 
 export function localizeAlbum(locale: Locale, album: string) {
   if (locale === "fr") return album;
   const albums: Record<string, string> = {
-    Atelier: "Atrikasa",
+    Atelier: "Atrik'asa",
     Concert: "Fampisehoana",
     Evenement: "Hetsika",
     Repetition: "Famerenan-kira",

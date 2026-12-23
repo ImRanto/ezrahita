@@ -147,7 +147,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[15px] pt-6 border-t border-white/[0.11] text-white/55 text-xs">
           <span>© 2026 Ezrahita. {t("footer.rights")}</span>
           <FooterViewCount />
-          <span>{locale === "mg" ? "Mihira ho an'Andriamanitra, manompo ny Fiangonana, mitia ny namana." : "Chanter pour Dieu, servir l’Église, aimer notre prochain."}</span>
+          <span>{locale === "mg" ? "Mihira, Manompo, Mifandray." : "Chanter, Servir,Unis ."}</span>
         </div>
       </div>
     </footer>

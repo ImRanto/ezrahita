@@ -74,7 +74,7 @@ export default function Gallery() {
               options={[allAlbums, ...albums.map((item) => mg ? localizeAlbum(locale, item.title) : item.title)]}
               active={mg ? (album === ALL_ALBUMS ? allAlbums : localizeAlbum(locale, album)) : album}
               onChange={(nextAlbum) => {
-                const original = mg ? (nextAlbum === allAlbums ? ALL_ALBUMS : (nextAlbum === "Atrikasa" ? "Atelier" : nextAlbum === "Fampisehoana" ? "Concert" : nextAlbum === "Hetsika" ? "Evenement" : nextAlbum === "Famerenan-kira" ? "Repetition" : nextAlbum)) : nextAlbum;
+                const original = mg ? (nextAlbum === allAlbums ? ALL_ALBUMS : (nextAlbum === "Atrik'asa" ? "Atelier" : nextAlbum === "Fampisehoana" ? "Concert" : nextAlbum === "Hetsika" ? "Evenement" : nextAlbum === "Famerenan-kira" ? "Repetition" : nextAlbum)) : nextAlbum;
                 setAlbum(original);
                 setVisibleCount(PHOTOS_PER_PAGE);
                 setLightbox(null);
