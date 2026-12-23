@@ -37,7 +37,7 @@ export default function Footer() {
   const { locale, t } = useI18n();
   const footerNavItems = locale === "fr"
     ? [
-        ["Accueil", "/home"],
+        ["Accueil", "/"],
         ["Notre chorale", "/about"],
         ["Histoire", "/history"],
         ["Membres", "/members"],
@@ -48,7 +48,7 @@ export default function Footer() {
         ["Espace membre", "/login"],
       ]
     : [
-        ["Fandraisana", "/home"],
+        ["Fandraisana", "/"],
         ["Ny antoko mpihira", "/about"],
         ["Tantara", "/history"],
         ["Mpikambana", "/members"],

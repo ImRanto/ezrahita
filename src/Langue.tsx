@@ -122,7 +122,7 @@ export function useI18n() {
 export function getNavItems(locale: Locale) {
   const fr = locale === "fr";
   return [
-    [fr ? "Accueil" : "Fandraisana", "/home"],
+    [fr ? "Accueil" : "Fandraisana", "/"],
     {
       label: fr ? "Le chœur" : "Ny antoko mpihira",
       items: [

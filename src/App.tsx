@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Route, Switch, useLocation } from "wouter";
-import Opening from "./pages/Opening";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Members from "./pages/Members";
@@ -96,8 +95,7 @@ export default function App() {
       <PageViewTracker />
       <ScrollReveal />
       <Switch>
-      <Route path="/" component={Opening} />
-      <Route path="/home" component={Home} />
+      <Route path="/" component={Home} />
       <Route path="/about" component={About} />
       <Route path="/members" component={Members} />
       <Route path="/members/:id" component={MemberDetail} />

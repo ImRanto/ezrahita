@@ -13,7 +13,7 @@ export default function NotFound() {
           <div className="eyebrow justify-center">{mg ? "Tsy hita ny pejy" : "Partition introuvable"}</div>
           <h1 className="m-0 font-serif text-[7rem] leading-[0.8]">404</h1>
           <p className="text-muted">{mg ? "Tsy mbola nahita ny feony ity pejy ity." : "Cette page n'a pas encore trouvé sa note."}</p>
-          <Button href="/home" variant="primary" className="mt-6">
+          <Button href="/" variant="primary" className="mt-6">
             {mg ? "Hiverina any amin'ny fandraisana" : "Retour à l'accueil"} <ArrowRight size={15} />
           </Button>
         </div>
